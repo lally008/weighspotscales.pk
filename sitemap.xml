@@ -1,53 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-    <!-- ===== MAIN PAGES ===== -->
     <url>
-        <loc>https://www.weighspotscales.pk/</loc>
-        <lastmod>2026-11-29</lastmod>
+        <loc>https://weighspotscales.pk/index.html</loc>
+        <lastmod>2026-09-08</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://www.weighspotscales.pk/products.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <loc>https://weighspotscales.pk/products.html</loc>
+        <lastmod>2026-09-08</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
-        <loc>https://www.weighspotscales.pk/services.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <loc>https://weighspotscales.pk/contact.html</loc>
+        <lastmod>2026-09-08</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://www.weighspotscales.pk/home-service.html</loc>
-        <lastmod>2026-11-29</lastmod>
+        <loc>https://weighspotscales.pk/services.html</loc>
+        <lastmod>2026-09-08</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
-    <url>
-        <loc>https://www.weighspotscales.pk/contact.html</loc>
-        <lastmod>2026-11-29</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://www.weighspotscales.pk/privacy.html</loc>
-        <lastmod>2026-11-29</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.3</priority>
-    </url>
-
-    <!-- ===== PRODUCT PAGES =====
-         Har product ka ek block yahan add karo.
-         {{SLUG}} wahi hona chahiye jo product page ki file ka naam hai.
-         Neeche wala example apne asli slug se replace karo aur har product ke liye copy karo. -->
-    <url>
-        <loc>https://www.weighspotscales.pk/products/EXAMPLE-SLUG.html</loc>
-        <lastmod>2026-11-29</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
 </urlset>
