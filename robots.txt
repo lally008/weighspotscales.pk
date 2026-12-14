@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://weighspot-scales-lahore.pk/sitemap.xml
-Disallow: /admin-supabase.html
+Disallow: /admin.html
+
+Sitemap: https://weighspotscales.pk/sitemap.xml
