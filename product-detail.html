@@ -1556,6 +1556,7 @@
                 transform: scale(0.85);
                 opacity: 0;
             }
+
             to {
                 transform: scale(1);
                 opacity: 1;
@@ -1606,20 +1607,24 @@
             .image-lightbox-overlay {
                 padding: 12px;
             }
+
             .lightbox-image-wrapper {
                 max-width: 98vw;
                 max-height: 88vh;
             }
+
             .lightbox-image-wrapper img#lightboxImage {
                 max-width: 98vw;
                 max-height: 88vh;
                 padding: 8px;
             }
+
             .lightbox-watermark-logo {
                 width: 70%;
                 max-width: 350px;
                 max-height: 50%;
             }
+
             .lightbox-close-btn {
                 top: 12px;
                 right: 12px;
@@ -2175,7 +2180,7 @@
         function closeLightbox() {
             lightboxOverlay.classList.remove('show');
             document.body.style.overflow = '';
-            setTimeout(() => { lightboxImage.src = ''; }, 300);
+            setTimeout(() => {lightboxImage.src = '';}, 300);
         }
 
         lightboxCloseBtn.addEventListener('click', closeLightbox);
@@ -2191,7 +2196,7 @@
         // ===== GET PRODUCT BY ID =====
         async function getProductById(id) {
             try {
-                const { data, error } = await supabaseClient
+                const {data, error} = await supabaseClient
                     .from('products')
                     .select('*')
                     .eq('id', id)
@@ -2207,7 +2212,7 @@
         // ===== GET PRODUCT BY SLUG =====
         async function getProductBySlug(slug) {
             try {
-                const { data, error } = await supabaseClient
+                const {data, error} = await supabaseClient
                     .from('products')
                     .select('*')
                     .eq('slug', slug)
@@ -2223,7 +2228,7 @@
         // ===== GET RELATED PRODUCTS =====
         async function getRelatedProducts(category, productId) {
             try {
-                const { data, error } = await supabaseClient
+                const {data, error} = await supabaseClient
                     .from('products')
                     .select('*')
                     .eq('category', category)
@@ -2284,7 +2289,7 @@
                     newAvg: newAvg.toFixed(2), newCount: newCount
                 });
 
-                const { error } = await supabaseClient
+                const {error} = await supabaseClient
                     .from('products')
                     .update({
                         rating: Math.round(newAvg * 100) / 100,
@@ -2303,7 +2308,7 @@
                 };
             } catch (error) {
                 console.error('Error submitting rating:', error);
-                return { success: false, error: error?.message };
+                return {success: false, error: error?.message};
             }
         }
 
@@ -2395,7 +2400,7 @@
 
             // Short TikTok links can redirect differently depending on the browser/device.
             // Keep them clickable rather than showing a broken/blank iframe.
-                        // Short TikTok links: thumbnail ke liye link fallback rakhein (videoId nahi milta)
+            // Short TikTok links: thumbnail ke liye link fallback rakhein (videoId nahi milta)
             if (/(?:vm|vt)\.tiktok\.com\/|tiktok\.com\/t\//i.test(url)) {
                 return {
                     type: 'link',
@@ -2462,7 +2467,7 @@
                 let thumbUrl = '';
                 for (const endpoint of endpoints) {
                     try {
-                        const response = await fetch(endpoint, { cache: 'no-store' });
+                        const response = await fetch(endpoint, {cache: 'no-store'});
                         if (!response.ok) continue;
                         const data = await response.json();
                         const parsed = data && data.thumbnail_url
@@ -2510,10 +2515,10 @@
         function processSocialEmbeds() {
             try {
                 if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
-            } catch (e) { console.warn('Instagram embed processing failed:', e); }
+            } catch (e) {console.warn('Instagram embed processing failed:', e);}
             try {
                 if (window.tiktokEmbed && window.tiktokEmbed.lib) window.tiktokEmbed.lib.render();
-            } catch (e) { console.warn('TikTok embed processing failed:', e); }
+            } catch (e) {console.warn('TikTok embed processing failed:', e);}
         }
 
         // ===== MARKDOWN PARSER =====
@@ -2653,7 +2658,7 @@
                                 </a>
                             </div>
                         </div>`;
-                }                  else if (video.type === 'tiktok') {
+                } else if (video.type === 'tiktok') {
                     // TikTok ka official embed URL use karein - yeh thumbnail ke sath aata hai
                     videoHtml = `
                         <div class="product-video-wrapper">
@@ -2691,10 +2696,11 @@
                 ? parseMarkdown(product.description)
                 : 'No description available.';
 
-            const whatsappMessage = product.stock_status === 'ask-price' ?
+            const baseMessage = product.stock_status === 'ask-price' ?
                 `Hi Weighspot, I'm interested in knowing the price of "${product.name}". Please guide me.` :
                 `Hi Weighspot, I'm interested in buying the ${product.name} (PKR ${(product.price || 0).toLocaleString()}). Please guide me further.`;
 
+            const whatsappMessage = `${baseMessage}\n\nProduct link: ${window.location.href}`;
             const imageList = buildImageList(product);
             const mainImage = imageList[0];
 
@@ -2783,7 +2789,7 @@
                     e.preventDefault();
                     console.log('📱 Image touched, opening lightbox');
                     openLightbox(this.src);
-                }, { passive: false });
+                }, {passive: false});
             }
 
             const starInputs = document.querySelectorAll('#starRatingInput input');
@@ -2892,13 +2898,13 @@
         const cancelBtn = document.getElementById('cancelServiceBtn');
         const form = document.getElementById('homeServiceForm');
 
-        function openModal() { overlay.classList.add('show'); document.body.style.overflow = 'hidden'; }
-        function closeModal() { overlay.classList.remove('show'); document.body.style.overflow = ''; }
+        function openModal() {overlay.classList.add('show'); document.body.style.overflow = 'hidden';}
+        function closeModal() {overlay.classList.remove('show'); document.body.style.overflow = '';}
 
         openBtn.addEventListener('click', openModal);
         closeBtn.addEventListener('click', closeModal);
         cancelBtn.addEventListener('click', closeModal);
-        overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+        overlay.addEventListener('click', function (e) {if (e.target === overlay) closeModal();});
 
         form.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -2920,13 +2926,13 @@
         });
 
         document.addEventListener('contextmenu', function (e) {
-            if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
+            if (e.target.tagName === 'IMG') {e.preventDefault(); return false;}
         });
         document.addEventListener('dragstart', function (e) {
-            if (e.target.tagName === 'IMG') { e.preventDefault(); return false; }
+            if (e.target.tagName === 'IMG') {e.preventDefault(); return false;}
         });
         document.addEventListener('keydown', function (e) {
-            if (e.ctrlKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); }
+            if (e.ctrlKey && (e.key === 's' || e.key === 'S')) {e.preventDefault();}
         });
 
         // ===== INIT (Slug-first, ID fallback) =====
