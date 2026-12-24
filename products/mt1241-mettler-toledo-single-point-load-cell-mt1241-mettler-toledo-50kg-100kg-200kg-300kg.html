@@ -2194,7 +2194,8 @@
             <a href="/index.html" class="drawer-link"><i class="fas fa-house"></i> Home</a>
             <a href="/products.html" class="drawer-link"><i class="fas fa-scale-balanced"></i> Products</a>
             <a href="/services.html" class="drawer-link"><i class="fas fa-gears"></i> Services</a>
-            <a href="/home-service.html" class="drawer-link"><i class="fas fa-screwdriver-wrench"></i> Book a Home Service</a>
+            <a href="/home-service.html" class="drawer-link"><i class="fas fa-screwdriver-wrench"></i> Book a Home
+                Service</a>
             <a href="/contact.html" class="drawer-link"><i class="fas fa-phone-volume"></i> Contact</a>
             <div class="drawer-divider"></div>
             <a href="/privacy.html" class="drawer-link"><i class="fas fa-shield-alt"></i> Privacy</a>
@@ -2285,7 +2286,8 @@
                     <button class="gal-nav gal-next" id="galNext" aria-label="Next image" hidden><i
                             class="fas fa-chevron-right"></i></button>
                     <span class="gal-counter" id="galCounter" hidden>1 / 1</span>
-                    <span class="gal-hint" id="galHint"><i class="fas fa-magnifying-glass-plus"></i> Click to zoom</span>
+                    <span class="gal-hint" id="galHint"><i class="fas fa-magnifying-glass-plus"></i> Click to
+                        zoom</span>
                 </div>
                 <div class="gal-dots" id="galDots"></div>
                 <div class="gallery-thumbs"><div class="gallery-thumb active" data-img="https://blue-paper-cf9a.weighspotscaleslahore.workers.dev/image/products/1790285555593_uqdc8vug.jpg">
@@ -2815,6 +2817,25 @@
                 else {await navigator.clipboard.writeText(location.href); showToast('Link copied to clipboard');}
             } catch (err) { /* cancelled */}
         });
+
+        // ===== ADD PRODUCT LINK TO WHATSAPP MESSAGE =====
+        (function () {
+            const buy = document.getElementById('mainBuyBtn');
+            if (!buy) return;
+
+            const canonical = document.querySelector('link[rel="canonical"]');
+            const productUrl = canonical ? canonical.href : location.origin + location.pathname;
+
+            const waUrl = new URL(buy.href);
+            const message = waUrl.searchParams.get('text') || 'Hello, I want to ask about this product.';
+            const fullMessage = `${message}\n\nProduct link: ${productUrl}`;
+
+            buy.href = `${waUrl.origin}${waUrl.pathname}?text=${encodeURIComponent(fullMessage)}`;
+
+            // floating "Contact Us" button on this page
+            const fab = document.querySelector('.fab-whatsapp');
+            if (fab) fab.href = buy.href;
+        })();
 
         // ===== MOBILE STICKY BUY BAR =====
         (function () {
