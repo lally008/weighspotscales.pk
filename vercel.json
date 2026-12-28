@@ -1,16 +1,32 @@
 {
-  "cleanUrls": false,
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/product/:slug",
-      "destination": "/products/:slug.html",
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.yourdomain.pk" }],
+      "destination": "https://yourdomain.pk/:path*",
       "permanent": true
     },
     {
       "source": "/product/:slug.html",
-      "destination": "/products/:slug.html",
+      "destination": "/products/:slug",
       "permanent": true
-    }
+    },
+    {
+      "source": "/product/:slug",
+      "destination": "/products/:slug",
+      "permanent": true
+    },
+    {
+  "source": "/products/yht7-yaohua-weighing-indicator-yaohua-yh-t7",
+  "destination": "/products/yaohua-yht7-weighing-scale-indicator-yaohua-yht7",
+  "permanent": true
+  },
+  {
+  "source": "/products/lab-scale-item-1-xprinter-t58h",
+  "destination": "/products/xprinter-t58h-serial-port-rs-232c-paper-printer-xprinter-t58h",
+  "permanent": true
+  }
   ]
 }
