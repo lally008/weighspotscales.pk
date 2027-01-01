@@ -2636,11 +2636,12 @@
             `;
 
             let priceHtml = '';
-            if (product.stock_status === 'ask-price') {
+            const stockStatus = String(product.stock_status || 'in-stock').toLowerCase();
+            if (stockStatus === 'ask-price') {
                 priceHtml = `
                     <div class="price-ask-container">
-                        <span class="ask-price-big">Check Product Availability</span>
-                        <span class="ask-price-sub">Contact Weighspot for current availability and a quotation.</span>
+                        <span class="ask-price-big">Ask for Price</span>
+                        <span class="ask-price-sub">Contact Weighspot for a quotation and current availability.</span>
                     </div>
                 `;
             } else {
@@ -2648,6 +2649,8 @@
                     `<span class="original">PKR ${product.original_price.toLocaleString()}</span>` : '';
                 const discountHtml = product.discount ?
                     `<span class="discount">-${product.discount}% OFF</span>` : '';
+                const stockLabel = stockStatus === 'out-of-stock' ? 'Out of Stock' : 'In Stock';
+                const stockClass = stockStatus === 'out-of-stock' ? 'out-of-stock' : 'in-stock';
 
                 priceHtml = `
                     <div class="price">
@@ -2655,6 +2658,7 @@
                         <span class="current">PKR ${(product.price || 0).toLocaleString()}</span>
                         ${discountHtml}
                     </div>
+                    <div class="product-stock-status ${stockClass}" role="status">${stockLabel}</div>
                 `;
             }
 
@@ -3065,6 +3069,9 @@
 
     document.head.appendChild(el('style', '', `
         .px-stock{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#0e7490;font-size:14px}
+        .product-stock-status{display:inline-flex;align-items:center;margin-top:10px;padding:6px 11px;border-radius:7px;font-size:13px;font-weight:700}
+        .product-stock-status.in-stock{color:#166534;background:#dcfce7}
+        .product-stock-status.out-of-stock{color:#b91c1c;background:#fee2e2}
         .px-stock::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
         .px-note{width:100%;font-size:12.5px;color:#596579}
         .px-availability{display:flex;flex-direction:column;gap:5px;width:100%}
@@ -3081,15 +3088,17 @@
 
         const banner = info.querySelector('.price-ask-container');
         const buy = info.querySelector('.whatsapp-buy-btn');
+        // Only the Ask for Price state gets the availability banner.
+        // Never overwrite the In Stock / Out of Stock state selected in admin.
         if (banner) {
             banner.replaceChildren(
                 Object.assign(el('div', 'px-availability'), {
-                    innerHTML: '<strong><i class="fas fa-circle-check"></i> Check Product Availability</strong><span>Contact Weighspot for current availability and a quotation.</span>'
+                    innerHTML: '<strong><i class="fas fa-circle-check"></i> Ask for Price</strong><span>Contact Weighspot for a quotation and current availability.</span>'
                 })
             );
-            if (buy) buy.replaceChildren(el('i', 'fab fa-whatsapp'), ' Request Price & Availability');
+            if (buy) buy.replaceChildren(el('i', 'fab fa-whatsapp'), ' Ask for Price on WhatsApp');
             const mobile = document.getElementById('mbPrice');
-            if (mobile) mobile.textContent = 'Check Availability';
+            if (mobile) mobile.textContent = 'Ask for Price';
         }
 
         const desc = info.querySelector('.description');
