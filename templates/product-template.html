@@ -965,16 +965,16 @@
             font-size: 12px;
         }
 
-        /* Completely hide Ask for Price variants */
+        /* Hide any Ask for Price block */
         .price-ask-container,
         .ask-price-big,
-        .ask-price-sub {
+        .ask-price-sub,
+        .px-availability {
             display: none !important;
         }
 
-        /* Hide any price block that contains the ask text (fallback) */
-        .product-detail-info .price:has(.ask-price-big),
-        .product-detail-info .price:has(.ask-price-sub) {
+        /* Hide price block if it contains ask-for-price wording */
+        .product-detail-info .price.is-ask {
             display: none !important;
         }
 
@@ -2202,7 +2202,6 @@
             width: 100%;
         }
 
-        /* Explore services link - right side, original position */
         .px-side-link {
             padding: 16px 18px;
             border: 1px solid #dbe5f5;
@@ -2221,7 +2220,6 @@
             text-decoration: none;
         }
 
-        /* Right side: Explore services + Key Product Features + Weighing Solutions */
         .px-left-panel {
             display: grid;
             grid-template-columns: minmax(0, 1fr);
@@ -2358,7 +2356,6 @@
                 gap: 22px;
             }
 
-            /* Turn grid into a single column flex-like flow via order */
             .px-gallery-column {
                 display: contents;
             }
@@ -2377,25 +2374,21 @@
                 width: 100%;
             }
 
-            /* Video comes after info */
             #pxVideoSlot {
                 order: 3;
                 width: 100%;
             }
 
-            /* Features + services after video */
             .px-left-panel {
                 order: 4;
                 width: 100%;
             }
 
-            /* Trust strip at the end */
             .px-trust-under-gallery {
                 order: 5;
                 width: 100%;
             }
 
-            /* Make sure inside info the video hidden placeholder doesn't take space */
             .product-detail-info .product-video-wrapper {
                 display: none !important;
             }
@@ -2514,7 +2507,6 @@
     <section class="product-detail-section">
         <div class="product-detail-grid animate-on-load">
 
-            <!-- LEFT COLUMN: gallery + trust strip + product video -->
             <div class="px-gallery-column">
                 <div class="gallery-wrapper">
                     <div class="product-detail-image" id="galleryStage">
@@ -2533,7 +2525,6 @@
                     {{THUMBS_HTML}}
                 </div>
 
-                <!-- Trust strip (Genuine Products etc.) -->
                 <div class="trust-strip px-trust-under-gallery">
                     <div class="trust-item"><i class="fas fa-certificate"></i> Genuine Products</div>
                     <div class="trust-item"><i class="fas fa-screwdriver-wrench"></i> Home Service</div>
@@ -2541,11 +2532,9 @@
                     <div class="trust-item"><i class="fas fa-award"></i> 20+ Years Experience</div>
                 </div>
 
-                <!-- Product video (JS moves {{VIDEO_HTML}} wrapper here) -->
                 <div id="pxVideoSlot"></div>
             </div>
 
-            <!-- RIGHT COLUMN: product info + features/services -->
             <div class="px-details-column">
                 <div class="product-detail-info">
                     <div class="category"><i class="fas fa-tag"></i> {{CATEGORY}}</div>
@@ -2553,7 +2542,6 @@
                     {{MODEL_NUMBER_HTML}}
                     {{RATING_HTML}}
 
-                    <!-- Green In Stock pill -->
                     <div class="px-instock-pill">
                         <i class="fas fa-circle-check"></i> In Stock
                         <small>&middot; Available for order</small>
@@ -2578,7 +2566,6 @@
                         </a>
                     </div>
                 </div>
-                <!-- JS will insert .px-left-panel (Explore services + Key Features + Weighing Solutions) here -->
             </div>
 
         </div>
@@ -2989,9 +2976,6 @@
             }
             ['.product-detail-info .price', '.whatsapp-buy-btn', '.related-card .price']
                 .forEach(sel => document.querySelectorAll(sel).forEach(strip));
-
-            // Remove any Ask for Price elements entirely
-            document.querySelectorAll('.price-ask-container, .ask-price-big, .ask-price-sub').forEach(el => el.remove());
         })();
 
         (function () {
@@ -3241,7 +3225,9 @@
     <script src="/search-suggest.js"></script>
 
     <script>
-// Product detail page upgrades
+// ===== PRODUCT DETAIL PAGE UPGRADES =====
+// - Remove "Ask for Price" completely (MutationObserver keeps it removed)
+// - Mobile order: image -> details -> video -> features/services -> trust strip
 (function () {
     const URL_BASE = 'https://dfmhtzngblbpcrinbtvm.supabase.co/rest/v1/products';
     const KEY = 'sb_publishable_89Q4Lue48wfo8JBYRR8JYQ_3fN8UyJl';
@@ -3280,19 +3266,45 @@
 
     let data = {};
 
+    // ===== STRONG REMOVER FOR "ASK FOR PRICE" =====
+    function purgeAskForPrice(root) {
+        const scope = root || document;
+
+        // Remove known classes outright
+        scope.querySelectorAll('.price-ask-container, .ask-price-big, .ask-price-sub, .px-availability').forEach(n => n.remove());
+
+        // Walk any element that contains "Ask for Price" text and remove its smallest container
+        const text = 'ask for price';
+        const candidates = scope.querySelectorAll('.product-detail-info .price, .product-detail-info *');
+        candidates.forEach(node => {
+            if (node.children.length > 0) return; // only leaf-ish nodes first
+            const txt = (node.textContent || '').toLowerCase();
+            if (txt.includes(text)) {
+                // Remove up to 2 levels up if it still is within price area
+                let target = node;
+                for (let i = 0; i < 2; i++) {
+                    const p = target.parentElement;
+                    if (!p) break;
+                    if (p.classList.contains('product-detail-info')) break;
+                    target = p;
+                }
+                target.remove();
+            }
+        });
+
+        // Remove price blocks that now became empty
+        scope.querySelectorAll('.product-detail-info .price').forEach(pb => {
+            if (!pb.children.length && !pb.textContent.trim()) pb.remove();
+        });
+    }
+
     function apply() {
         const info = document.querySelector('.product-detail-info');
         const gallery = document.querySelector('.gallery-wrapper');
         if (!info || !gallery) return false;
 
-        // Remove any Ask for Price elements entirely
-        document.querySelectorAll('.price-ask-container, .ask-price-big, .ask-price-sub').forEach(el => el.remove());
-
-        // Check if price block still says "Ask for Price" -> remove whole block
-        const priceBlock = info.querySelector('.price');
-        if (priceBlock && /ask\s*for\s*price/i.test(priceBlock.textContent)) {
-            priceBlock.remove();
-        }
+        // Purge ask-for-price right away
+        purgeAskForPrice(document);
 
         const desc = info.querySelector('.description');
         const product = Object.assign({
@@ -3311,7 +3323,6 @@
         const trustStrip = productGrid.querySelector('.trust-strip.px-trust-under-gallery');
         if (trustStrip && trustStrip.parentElement !== galleryColumn) galleryColumn.appendChild(trustStrip);
 
-        // Move product video wrapper to LEFT under trust strip
         const video = info.querySelector('.product-video-wrapper');
         if (video) {
             const slot = document.getElementById('pxVideoSlot');
@@ -3323,13 +3334,12 @@
         if (!detailsColumn) { detailsColumn = el('div', 'px-details-column'); productGrid.appendChild(detailsColumn); }
         if (info.parentElement !== detailsColumn) detailsColumn.prepend(info);
 
-        // Remove duplicate trust strip inside info
         info.querySelectorAll('.trust-strip').forEach(t => t.remove());
 
         const overviewWrapper = productGrid.querySelector('.px-product-overview');
         if (overviewWrapper && overviewWrapper.children.length === 0) overviewWrapper.remove();
 
-        // Ensure In Stock pill exists
+        // Ensure green In Stock pill exists (after model number)
         if (!info.querySelector('.px-instock-pill')) {
             const pill = el('div', 'px-instock-pill');
             pill.innerHTML = '<i class="fas fa-circle-check"></i> In Stock <small>&middot; Available for order</small>';
@@ -3351,7 +3361,6 @@
             panel.appendChild(rightContent);
         }
 
-        // Explore services link (original position - top of right panel)
         let leftLink = panel.querySelector('.px-side-link');
         if (!leftLink) {
             leftLink = el('div', 'px-side-link');
@@ -3360,7 +3369,6 @@
         }
         if (panel.firstElementChild !== leftLink) panel.prepend(leftLink);
 
-        // Key Product Features box
         let box = panel.querySelector('.px-box');
         if (!box) box = el('div', 'px-box');
         if (box.parentElement !== rightContent) rightContent.appendChild(box);
@@ -3374,7 +3382,6 @@
         });
         box.replaceChildren(el('h2', '', 'Key Product Features'), ul);
 
-        // Weighing Solutions & Support panel
         let services = panel.querySelector('.px-service-panel');
         if (!services) {
             services = el('section', 'px-service-panel');
@@ -3391,8 +3398,25 @@
         }
         if (services.parentElement !== rightContent) rightContent.appendChild(services);
 
+        // Final purge (in case server injected anything late)
+        setTimeout(() => purgeAskForPrice(document), 50);
+        setTimeout(() => purgeAskForPrice(document), 400);
+
         return true;
     }
+
+    // Keep watching and purge any late-injected "Ask for Price"
+    (function startObserver() {
+        const target = document.body;
+        if (!target) return;
+        const obs = new MutationObserver(() => {
+            // quick check only if the phrase exists
+            if (/ask\s*for\s*price/i.test(target.textContent || '')) {
+                purgeAskForPrice(target);
+            }
+        });
+        obs.observe(target, { childList: true, subtree: true, characterData: true });
+    })();
 
     let tries = 0;
     (function wait() {
