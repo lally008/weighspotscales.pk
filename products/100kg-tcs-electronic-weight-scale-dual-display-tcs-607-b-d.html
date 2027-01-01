@@ -17,10 +17,8 @@ Size : 12inc x 14inc
 ​Keypad: Fu">
     <meta name="robots" content="index, follow">
 
-    <!-- Canonical URL (fixes duplicate content issue) -->
     <link rel="canonical" href="https://weighspotscales.pk/products/100kg-tcs-electronic-weight-scale-dual-display-tcs-607-b-d">
 
-    <!-- Open Graph -->
     <meta property="og:title" content="100KG Electronic Weight Scale Dual Display">
     <meta property="og:description" content="Max Capacity: 100 kg 
 Size : 12inc x 14inc  
@@ -31,7 +29,6 @@ Size : 12inc x 14inc
     <meta property="og:url" content="https://weighspotscales.pk/products/100kg-tcs-electronic-weight-scale-dual-display-tcs-607-b-d.html">
     <meta property="og:type" content="product">
 
-    <!-- Product Schema for Google -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -126,7 +123,6 @@ Size : 12inc x 14inc
             font-family: inherit;
         }
 
-        /* hidden attribute must always win over display rules */
         [hidden] {
             display: none !important;
         }
@@ -353,7 +349,7 @@ Size : 12inc x 14inc
             background: rgba(255, 255, 255, 0.18);
         }
 
-        /* ===== SIDE DRAWER (swipe menu) ===== */
+        /* ===== SIDE DRAWER ===== */
         .drawer-overlay {
             position: fixed;
             inset: 0;
@@ -536,13 +532,14 @@ Size : 12inc x 14inc
 
         .product-detail-grid {
             display: grid;
-            grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 28px;
             background: var(--white);
             border-radius: var(--radius);
             padding: 28px 30px;
             box-shadow: var(--shadow);
             border: 1px solid var(--border-color);
+            align-items: start;
         }
 
         .gallery-wrapper {
@@ -550,6 +547,7 @@ Size : 12inc x 14inc
             flex-direction: column;
             gap: 12px;
             min-width: 0;
+            width: 100%;
         }
 
         .product-detail-image {
@@ -613,7 +611,6 @@ Size : 12inc x 14inc
             z-index: 10;
         }
 
-        /* gallery controls */
         .gal-nav {
             position: absolute;
             top: 50%;
@@ -746,9 +743,9 @@ Size : 12inc x 14inc
             flex-direction: column;
             gap: 10px;
             min-width: 0;
+            width: 100%;
         }
 
-        /* display order: info -> price -> actions -> description -> video -> trust */
         .product-detail-info>* {
             order: 5;
         }
@@ -1892,8 +1889,6 @@ Size : 12inc x 14inc
         }
 
         @media (max-width: 768px) {
-
-            /* header + drawer */
             nav {
                 display: none;
             }
@@ -1936,7 +1931,6 @@ Size : 12inc x 14inc
                 font-size: 20px;
             }
 
-            /* gallery */
             .gal-nav {
                 opacity: 1;
                 width: 34px;
@@ -1972,7 +1966,6 @@ Size : 12inc x 14inc
                 scroll-snap-align: start;
             }
 
-            /* trust */
             .trust-strip {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -1982,7 +1975,6 @@ Size : 12inc x 14inc
                 flex: 1 1 100%;
             }
 
-            /* related = swipe carousel */
             .swipe-hint {
                 display: inline-flex;
             }
@@ -2032,7 +2024,6 @@ Size : 12inc x 14inc
                 justify-content: center;
             }
 
-            /* buy bar */
             .mobile-buybar {
                 display: flex;
             }
@@ -2065,7 +2056,6 @@ Size : 12inc x 14inc
                 padding: 14px;
             }
 
-            /* sticky stack */
             .sticky-right-stack {
                 right: 8px;
                 bottom: 8px;
@@ -2173,44 +2163,220 @@ Size : 12inc x 14inc
                 scroll-behavior: auto !important;
             }
         }
-    
-        /* LEFT: product gallery and trust strip. RIGHT: all product information and services. */
+
+        /* ===== NEW LAYOUT: 50/50 columns; sections moved to right ===== */
         .product-detail-grid {
             display: grid;
-            grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: 30px;
             align-items: start;
         }
-        .px-gallery-column, .px-details-column { min-width: 0; width: 100%; }
-        .px-gallery-column { display: flex; flex-direction: column; gap: 20px; }
-        .px-gallery-column > .gallery-wrapper { width: 100%; min-width: 0; }
-        .px-details-column { display: flex; flex-direction: column; gap: 22px; }
-        .px-details-column > .product-detail-info { width: 100%; min-width: 0; }
-        .px-trust-under-gallery { width: 100%; }
-        .px-left-panel { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; align-content: start; min-width: 0; width: 100%; }
-        .px-side-link { padding: 16px 18px; border: 1px solid #dbe5f5; background: #f7faff; border-radius: 13px; }
-        .px-side-link a { display: inline-flex; align-items: center; gap: 8px; color: #044ca1; font-size: 14px; font-weight: 700; text-decoration: none; }
-        .px-right-content { display: grid; gap: 14px; min-width: 0; }
-        .px-box { width: 100%; border: 1px solid #dbe5f5; background: linear-gradient(145deg,#f7faff,#fff); border-radius: 13px; padding: 20px; }
-        .px-box h2 { font-size: 15px; color: #033378; margin: 0 0 14px; text-transform: uppercase; letter-spacing: .55px; }
-        .px-box ul { list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 14px; }
-        .px-box li { position: relative; padding: 2px 0 2px 27px; font-size: 13px; line-height: 1.55; color: #354052; overflow-wrap: anywhere; }
-        .px-box li::before { content: '✓'; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #e5f0ff; color: #044ca1; font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; }
-        .px-box strong { color: #033378; }
-        .px-service-panel { width: 100%; border: 1px solid #e2e8f0; border-radius: 13px; background: #fff; padding: 18px; }
-        .px-service-heading { display: flex; align-items: center; justify-content: flex-start; gap: 14px; margin-bottom: 13px; }
-        .px-service-heading h2 { font-size: 15px; color: #033378; margin: 0; }
-        .px-service-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-        .px-service-item { display: flex; align-items: flex-start; gap: 9px; padding: 11px; border-radius: 9px; background: #f5f8fc; min-width: 0; }
-        .px-service-item i { color: #044ca1; font-size: 15px; margin-top: 2px; width: 18px; text-align: center; flex: 0 0 18px; }
-        .px-service-item b { display: block; font-size: 12px; color: #1f2937; line-height: 1.35; }
-        .px-service-item span { display: block; font-size: 11px; color: #667085; line-height: 1.4; margin-top: 2px; }
-        @media (max-width: 1050px) { .product-detail-grid { grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 20px; } }
-        @media (max-width: 760px) { .product-detail-grid { grid-template-columns: minmax(0,1fr); gap: 22px; } .px-box ul, .px-service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-        @media (max-width: 480px) { .px-box ul, .px-service-grid { grid-template-columns: minmax(0,1fr); } }
 
+        .px-gallery-column,
+        .px-details-column {
+            min-width: 0;
+            width: 100%;
+        }
 
+        .px-gallery-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
 
+        .px-gallery-column>.gallery-wrapper {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .px-details-column {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .px-details-column>.product-detail-info {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .px-trust-under-gallery {
+            width: 100%;
+        }
+
+        /* Right side content: Explore services + Key Product Features + Weighing Solutions */
+        .px-left-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+            align-content: start;
+            min-width: 0;
+            width: 100%;
+        }
+
+        .px-side-link {
+            padding: 16px 18px;
+            border: 1px solid #dbe5f5;
+            background: #f7faff;
+            border-radius: 13px;
+        }
+
+        .px-side-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #044ca1;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .px-right-content {
+            display: grid;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .px-box {
+            width: 100%;
+            border: 1px solid #dbe5f5;
+            background: linear-gradient(145deg, #f7faff, #fff);
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .px-box h2 {
+            font-size: 15px;
+            color: #033378;
+            margin: 0 0 14px;
+            text-transform: uppercase;
+            letter-spacing: .55px;
+        }
+
+        .px-box ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 14px;
+        }
+
+        .px-box li {
+            position: relative;
+            padding: 2px 0 2px 27px;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #354052;
+            overflow-wrap: anywhere;
+        }
+
+        .px-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #e5f0ff;
+            color: #044ca1;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 18px;
+            text-align: center;
+        }
+
+        .px-box strong {
+            color: #033378;
+        }
+
+        .px-service-panel {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            background: #fff;
+            padding: 18px;
+        }
+
+        .px-service-heading {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 14px;
+            margin-bottom: 13px;
+        }
+
+        .px-service-heading h2 {
+            font-size: 15px;
+            color: #033378;
+            margin: 0;
+        }
+
+        .px-service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .px-service-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 11px;
+            border-radius: 9px;
+            background: #f5f8fc;
+            min-width: 0;
+        }
+
+        .px-service-item i {
+            color: #044ca1;
+            font-size: 15px;
+            margin-top: 2px;
+            width: 18px;
+            text-align: center;
+            flex: 0 0 18px;
+        }
+
+        .px-service-item b {
+            display: block;
+            font-size: 12px;
+            color: #1f2937;
+            line-height: 1.35;
+        }
+
+        .px-service-item span {
+            display: block;
+            font-size: 11px;
+            color: #667085;
+            line-height: 1.4;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 1050px) {
+            .product-detail-grid {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .product-detail-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 22px;
+            }
+
+            .px-box ul,
+            .px-service-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .px-box ul,
+            .px-service-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
     </style>
 </head>
 
@@ -2311,34 +2477,41 @@ Size : 12inc x 14inc
     <!-- ===== PRODUCT DETAIL ===== -->
     <section class="product-detail-section">
         <div class="product-detail-grid animate-on-load">
-            <div class="px-product-overview">
-            <div class="gallery-wrapper">
-                <div class="product-detail-image" id="galleryStage">
-                    <img id="mainProductImage" src="https://blue-paper-cf9a.weighspotscaleslahore.workers.dev/image/products/1790092421624_xwjj37f8.png" alt="100KG Electronic Weight Scale Dual Display">
-                    <img class="card-brand-logo" src="/images/logo.png" alt="Weighspot" aria-hidden="true">
-                    <span style="position:absolute; top:12px; left:12px; background:#8e44ad; color:#fff; font-size:11px; font-weight:700; padding:3px 14px; border-radius:20px; text-transform:uppercase;">Best Quality</span>
-                    <button class="gal-nav gal-prev" id="galPrev" aria-label="Previous image" hidden><i
-                            class="fas fa-chevron-left"></i></button>
-                    <button class="gal-nav gal-next" id="galNext" aria-label="Next image" hidden><i
-                            class="fas fa-chevron-right"></i></button>
-                    <span class="gal-counter" id="galCounter" hidden>1 / 1</span>
-                    <span class="gal-hint" id="galHint"><i class="fas fa-magnifying-glass-plus"></i> Click to
-                        zoom</span>
-                </div>
-                <div class="gal-dots" id="galDots"></div>
-                <div class="gallery-thumbs"><div class="gallery-thumb active" data-img="https://blue-paper-cf9a.weighspotscaleslahore.workers.dev/image/products/1790092421624_xwjj37f8.png">
+
+            <!-- LEFT COLUMN: gallery + trust strip (JS injects gallery & trust here) -->
+            <div class="px-gallery-column">
+                <div class="gallery-wrapper">
+                    <div class="product-detail-image" id="galleryStage">
+                        <img id="mainProductImage" src="https://blue-paper-cf9a.weighspotscaleslahore.workers.dev/image/products/1790092421624_xwjj37f8.png" alt="100KG Electronic Weight Scale Dual Display">
+                        <img class="card-brand-logo" src="/images/logo.png" alt="Weighspot" aria-hidden="true">
+                        <span style="position:absolute; top:12px; left:12px; background:#8e44ad; color:#fff; font-size:11px; font-weight:700; padding:3px 14px; border-radius:20px; text-transform:uppercase;">Best Quality</span>
+                        <button class="gal-nav gal-prev" id="galPrev" aria-label="Previous image" hidden><i
+                                class="fas fa-chevron-left"></i></button>
+                        <button class="gal-nav gal-next" id="galNext" aria-label="Next image" hidden><i
+                                class="fas fa-chevron-right"></i></button>
+                        <span class="gal-counter" id="galCounter" hidden>1 / 1</span>
+                        <span class="gal-hint" id="galHint"><i class="fas fa-magnifying-glass-plus"></i> Click to
+                            zoom</span>
+                    </div>
+                    <div class="gal-dots" id="galDots"></div>
+                    <div class="gallery-thumbs"><div class="gallery-thumb active" data-img="https://blue-paper-cf9a.weighspotscaleslahore.workers.dev/image/products/1790092421624_xwjj37f8.png">
       <img src="https://blue-paper-cf9a.weighspotscaleslahore.workers.dev/image/products/1790092421624_xwjj37f8.png" alt="Thumbnail 1">
     </div><div class="gallery-thumb" data-img="https://blue-paper-cf9a.weighspotscaleslahore.workers.dev/image/products/1790092454715_oyfjjfs3.png">
       <img src="https://blue-paper-cf9a.weighspotscaleslahore.workers.dev/image/products/1790092454715_oyfjjfs3.png" alt="Thumbnail 2">
     </div></div>
+                </div>
+                <!-- trust strip will be moved here by JS -->
             </div>
-            <div class="product-detail-info">
-                <div class="category"><i class="fas fa-tag"></i> 100kg TCS Price Computing Scale</div>
-                <h1>100KG Electronic Weight Scale Dual Display</h1>
-                <div class="model-number"><i class="fas fa-barcode"></i> Model: TCS - 607 B+D</div>
-                
-                <div style="padding:12px 0; border-top:1px solid #e0e0e0; border-bottom:1px solid #e0e0e0;"><span style="font-size:24px; font-weight:800; color:#f39c12;">💰 Ask for Price</span></div>
-                <div class="product-video-wrapper">
+
+            <!-- RIGHT COLUMN: product info + services/features (JS moves info here too) -->
+            <div class="px-details-column">
+                <div class="product-detail-info">
+                    <div class="category"><i class="fas fa-tag"></i> 100kg TCS Price Computing Scale</div>
+                    <h1>100KG Electronic Weight Scale Dual Display</h1>
+                    <div class="model-number"><i class="fas fa-barcode"></i> Model: TCS - 607 B+D</div>
+                    
+                    <div style="padding:12px 0; border-top:1px solid #e0e0e0; border-bottom:1px solid #e0e0e0;"><span style="font-size:24px; font-weight:800; color:#f39c12;">💰 Ask for Price</span></div>
+                    <div class="product-video-wrapper">
       <div class="video-label"><i class="fab fa-youtube"></i> Watch on YouTube</div>
       <div class="video-embed-container">
         <iframe 
@@ -2349,31 +2522,33 @@ Size : 12inc x 14inc
         </iframe>
       </div>
     </div>
-                <div class="description" id="productDescription"><strong>Max</strong> Capacity: 100 kg <br>Size : 12inc x 14inc  <br>​Display: Double display (Front and Back / Dual LED)  <br>​Platform: Heavy-duty chequered metal plate  <br>​Keypad: Full keypad with M1–M3 memory, Tare, Zero, Store, Add  <br>​Structure: Heavy-duty foldable platform structure with backrest  <br>​Power: AC power cord / Built-in rechargeable battery  <br>​Brand/Indicator: HYTEK indicator  <br>​Ideal For: Warehouses, wholesale shops, grain markets, and heavy commercial weighing</div>
-                <button class="read-more-btn" id="readMoreBtn" hidden>
-                    <span>Read more</span> <i class="fas fa-chevron-down"></i>
-                </button>
-                <div class="action-buttons">
-                    <a href="https://wa.me/923214070098?text=Hi%20Weighspot%2C%20I'm%20interested%20in%20knowing%20the%20price%20of%20%22100KG%20Electronic%20Weight%20Scale%20Dual%20Display%22.%20Please%20guide%20me." target="_blank"
-                        class="whatsapp-buy-btn" id="mainBuyBtn">
-                        <i class="fab fa-whatsapp"></i> Ask for Price
-                    </a>
-                    <button type="button" class="btn-outline" id="shareBtn">
-                        <i class="fas fa-share-nodes"></i> Share
+                    <div class="description" id="productDescription"><strong>Max</strong> Capacity: 100 kg <br>Size : 12inc x 14inc  <br>​Display: Double display (Front and Back / Dual LED)  <br>​Platform: Heavy-duty chequered metal plate  <br>​Keypad: Full keypad with M1–M3 memory, Tare, Zero, Store, Add  <br>​Structure: Heavy-duty foldable platform structure with backrest  <br>​Power: AC power cord / Built-in rechargeable battery  <br>​Brand/Indicator: HYTEK indicator  <br>​Ideal For: Warehouses, wholesale shops, grain markets, and heavy commercial weighing</div>
+                    <button class="read-more-btn" id="readMoreBtn" hidden>
+                        <span>Read more</span> <i class="fas fa-chevron-down"></i>
                     </button>
-                    <a href="/products.html" class="btn-outline">
-                        <i class="fas fa-arrow-left"></i> Back
-                    </a>
-                </div>
+                    <div class="action-buttons">
+                        <a href="https://wa.me/923214070098?text=Hi%20Weighspot%2C%20I'm%20interested%20in%20knowing%20the%20price%20of%20%22100KG%20Electronic%20Weight%20Scale%20Dual%20Display%22.%20Please%20guide%20me." target="_blank"
+                            class="whatsapp-buy-btn" id="mainBuyBtn">
+                            <i class="fab fa-whatsapp"></i> Ask for Price
+                        </a>
+                        <button type="button" class="btn-outline" id="shareBtn">
+                            <i class="fas fa-share-nodes"></i> Share
+                        </button>
+                        <a href="/products.html" class="btn-outline">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </a>
+                    </div>
 
-                <div class="trust-strip">
-                    <div class="trust-item"><i class="fas fa-certificate"></i> Genuine Products</div>
-                    <div class="trust-item"><i class="fas fa-screwdriver-wrench"></i> Home Service</div>
-                    <div class="trust-item"><i class="fas fa-industry"></i> In-house Workshop</div>
-                    <div class="trust-item"><i class="fas fa-award"></i> 20+ Years Experience</div>
+                    <div class="trust-strip">
+                        <div class="trust-item"><i class="fas fa-certificate"></i> Genuine Products</div>
+                        <div class="trust-item"><i class="fas fa-screwdriver-wrench"></i> Home Service</div>
+                        <div class="trust-item"><i class="fas fa-industry"></i> In-house Workshop</div>
+                        <div class="trust-item"><i class="fas fa-award"></i> 20+ Years Experience</div>
+                    </div>
                 </div>
+                <!-- JS will insert .px-left-panel with Explore services, Key Features, Weighing Solutions here -->
             </div>
-            </div><!-- /.px-product-overview -->
+
         </div>
     </section>
 
@@ -2533,7 +2708,6 @@ Size : 12inc x 14inc
     <script>
         const isMobile = () => window.innerWidth <= 768;
 
-        // ===== TOAST =====
         const toastEl = document.getElementById('toast');
         let toastTimer;
         function showToast(msg) {
@@ -2543,8 +2717,6 @@ Size : 12inc x 14inc
             toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
         }
 
-        // ===== GENERIC SWIPE HELPER =====
-        // Calls onMove(dx) while dragging horizontally, onEnd(dx, fast) when finger lifts.
         function attachSwipe(el, {onMove, onEnd, onStart}) {
             let sx = 0, sy = 0, dx = 0, t0 = 0, tracking = false, locked = null;
             el.addEventListener('touchstart', e => {
@@ -2574,7 +2746,6 @@ Size : 12inc x 14inc
             el.addEventListener('touchcancel', () => {tracking = false; if (onEnd) onEnd(0, false);}, {passive: true});
         }
 
-        // ===== SIDE DRAWER (button + swipe from left edge + swipe to close) =====
         const drawer = document.getElementById('sideDrawer');
         const drawerOverlay = document.getElementById('drawerOverlay');
         const menuToggle = document.getElementById('menuToggle');
@@ -2602,7 +2773,6 @@ Size : 12inc x 14inc
         drawerOverlay.addEventListener('click', closeDrawer);
         drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
 
-        // swipe-to-close with live drag
         attachSwipe(drawer, {
             onStart: () => drawer.classList.add('dragging'),
             onMove: dx => {if (dx < 0) drawer.style.transform = `translateX(${dx}px)`;},
@@ -2616,7 +2786,6 @@ Size : 12inc x 14inc
             onEnd: (dx) => {if (dx < -50) closeDrawer();}
         });
 
-        // swipe-from-left-edge to open (mobile only)
         (function () {
             let sx = 0, sy = 0, edge = false, dragged = 0;
             document.addEventListener('touchstart', e => {
@@ -2637,7 +2806,6 @@ Size : 12inc x 14inc
             }, {passive: true});
         })();
 
-        // ===== GALLERY (thumbs + arrows + swipe + dots + keyboard) =====
         const stage = document.getElementById('galleryStage');
         const mainImg = document.getElementById('mainProductImage');
         const thumbs = [...document.querySelectorAll('.gallery-thumb')];
@@ -2685,7 +2853,6 @@ Size : 12inc x 14inc
         galNext.addEventListener('click', e => {e.stopPropagation(); goTo(current + 1);});
         updateGalleryUI();
 
-        // swipe on main image
         if (images.length > 1) {
             attachSwipe(stage, {
                 onMove: dx => {
@@ -2703,7 +2870,6 @@ Size : 12inc x 14inc
             });
         }
 
-        // desktop hover-zoom
         if (window.matchMedia('(hover: hover)').matches) {
             stage.addEventListener('mousemove', e => {
                 const r = stage.getBoundingClientRect();
@@ -2713,7 +2879,6 @@ Size : 12inc x 14inc
             stage.addEventListener('mouseleave', () => stage.classList.remove('is-zooming'));
         }
 
-        // ===== LIGHTBOX (with prev/next + swipe) =====
         const lightboxOverlay = document.getElementById('imageLightbox');
         const lightboxImage = document.getElementById('lightboxImage');
         const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
@@ -2762,7 +2927,6 @@ Size : 12inc x 14inc
             });
         }
 
-        // ===== KEYBOARD =====
         document.addEventListener('keydown', e => {
             const lbOpen = lightboxOverlay.classList.contains('show');
             if (e.key === 'Escape') {
@@ -2780,7 +2944,6 @@ Size : 12inc x 14inc
             }
         });
 
-        // ===== REMOVE EMOJIS FROM PRICE / BUTTON TEXT (professional look) =====
         (function () {
             const EMOJI = /[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu;
             function strip(root) {
@@ -2795,7 +2958,6 @@ Size : 12inc x 14inc
             ['.price-ask-container', '.product-detail-info .price', '.whatsapp-buy-btn', '.related-card .price']
                 .forEach(sel => document.querySelectorAll(sel).forEach(strip));
 
-            // replace emoji with a clean icon on "Ask for Price"
             const ask = document.querySelector('.price-ask-container .ask-price-big');
             if (ask && !ask.querySelector('i')) {
                 ask.textContent = ask.textContent.trim();
@@ -2803,12 +2965,11 @@ Size : 12inc x 14inc
             }
         })();
 
-        // ===== DESCRIPTION READ MORE (re-measures after load, fonts, images, resize) =====
         (function () {
             const desc = document.getElementById('productDescription');
             const btn = document.getElementById('readMoreBtn');
             if (!desc || !btn) return;
-            const LIMIT = 130;          // clamped height in px (matches CSS)
+            const LIMIT = 130;
             let expanded = false;
 
             function apply() {
@@ -2839,10 +3000,9 @@ Size : 12inc x 14inc
             window.addEventListener('load', measure);
             window.addEventListener('resize', measure);
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-            desc.addEventListener('load', measure, true);   // images inside description
+            desc.addEventListener('load', measure, true);
         })();
 
-        // ===== SHARE =====
         document.getElementById('shareBtn').addEventListener('click', async () => {
             const data = {title: document.title, text: document.title, url: location.href};
             try {
@@ -2851,7 +3011,6 @@ Size : 12inc x 14inc
             } catch (err) { /* cancelled */}
         });
 
-        // ===== ADD PRODUCT LINK TO WHATSAPP MESSAGE =====
         (function () {
             const buy = document.getElementById('mainBuyBtn');
             if (!buy) return;
@@ -2865,12 +3024,10 @@ Size : 12inc x 14inc
 
             buy.href = `${waUrl.origin}${waUrl.pathname}?text=${encodeURIComponent(fullMessage)}`;
 
-            // floating "Contact Us" button on this page
             const fab = document.querySelector('.fab-whatsapp');
             if (fab) fab.href = buy.href;
         })();
 
-        // ===== MOBILE STICKY BUY BAR =====
         (function () {
             const bar = document.getElementById('mobileBuybar');
             const buy = document.getElementById('mainBuyBtn');
@@ -2902,7 +3059,6 @@ Size : 12inc x 14inc
             window.addEventListener('resize', update);
         })();
 
-        // ===== SCROLL EFFECTS (progress bar, header shadow, back-to-top) =====
         (function () {
             const bar = document.getElementById('scrollProgress');
             const header = document.getElementById('siteHeader');
@@ -2923,13 +3079,11 @@ Size : 12inc x 14inc
             onScroll();
         })();
 
-        // ===== LAZY-LOAD RELATED IMAGES =====
         document.querySelectorAll('.related-card img').forEach(img => {
             img.loading = 'lazy';
             img.decoding = 'async';
         });
 
-        // ===== RATING SYSTEM =====
         document.querySelectorAll('#starRatingInput input').forEach(input => {
             input.addEventListener('change', async function () {
                 const ratingValue = Number(this.value);
@@ -3008,7 +3162,6 @@ Size : 12inc x 14inc
             });
         });
 
-        // ===== SERVICE MODAL =====
         const overlay = document.getElementById('serviceModalOverlay');
         const openBtn = document.getElementById('openServiceBtn');
         const closeBtn = document.getElementById('closeServiceBtn');
@@ -3044,7 +3197,6 @@ Size : 12inc x 14inc
             });
         }
 
-        // ===== SEARCH =====
         function searchProducts() {
             const q = document.getElementById('searchInput').value.trim();
             if (q.length > 0) window.location.href = `/products.html?search=${encodeURIComponent(q)}`;
@@ -3054,7 +3206,6 @@ Size : 12inc x 14inc
             if (e.key === 'Enter') searchProducts();
         });
 
-        // ===== SECURITY =====
         document.addEventListener('contextmenu', e => {if (e.target.tagName === 'IMG') e.preventDefault();});
         document.addEventListener('dragstart', e => {if (e.target.tagName === 'IMG') e.preventDefault();});
     </script>
@@ -3062,7 +3213,7 @@ Size : 12inc x 14inc
     <script src="/search-suggest.js"></script>
 
     <script>
-// Product detail page upgrades
+// Product detail page upgrades - RIGHT SIDE: Explore services, Key Features, Weighing Solutions
 (function () {
     const URL_BASE = 'https://dfmhtzngblbpcrinbtvm.supabase.co/rest/v1/products';
     const KEY = 'sb_publishable_89Q4Lue48wfo8JBYRR8JYQ_3fN8UyJl';
@@ -3075,11 +3226,8 @@ Size : 12inc x 14inc
     };
 
     const LABELS = 'Model|Capacity|Accuracy|Readability|Resolution|Display|Platform Size|Platform|Pan Size|Size|Material|Battery|Power|Units?|Functions?';
-    // Store-wide points, used only to fill empty lines. Edit as you like.
     const DEFAULTS = ['Genuine, quality product', 'After-sales repair support', 'Expert guidance on WhatsApp'];
 
-    // Points: admin features first, then "Label: value" text in the description,
-    // then the weight range in the name, then the store defaults.
     function points(p, max) {
         const list = [], used = new Set();
         const add = (label, value) => {
@@ -3118,10 +3266,9 @@ Size : 12inc x 14inc
         const gallery = document.querySelector('.gallery-wrapper');
         if (!info || !gallery) return false;
 
+        // --- Availability / price ask banner (unchanged) ---
         const banner = info.querySelector('.price-ask-container');
         const buy = info.querySelector('.whatsapp-buy-btn');
-        // Only the Ask for Price state gets the availability banner.
-        // Never overwrite the In Stock / Out of Stock state selected in admin.
         if (banner) {
             banner.replaceChildren(
                 Object.assign(el('div', 'px-availability'), {
@@ -3142,25 +3289,34 @@ Size : 12inc x 14inc
         const productGrid = document.querySelector('.product-detail-grid');
         if (!productGrid) return false;
 
-        // LEFT column: gallery and the Genuine Products / trust strip only.
+        // ===== LEFT column: gallery + trust strip =====
         let galleryColumn = productGrid.querySelector('.px-gallery-column');
         if (!galleryColumn) { galleryColumn = el('div', 'px-gallery-column'); productGrid.prepend(galleryColumn); }
         if (gallery.parentElement !== galleryColumn) galleryColumn.appendChild(gallery);
+
         const trustStrip = info.querySelector('.trust-strip');
         if (trustStrip) {
             trustStrip.classList.add('px-trust-under-gallery');
             if (trustStrip.parentElement !== galleryColumn) galleryColumn.appendChild(trustStrip);
         }
 
-        // RIGHT column: all product details (including price, buttons, description and video), plus services/features.
+        // ===== RIGHT column: product info + services/features =====
         let detailsColumn = productGrid.querySelector('.px-details-column');
         if (!detailsColumn) { detailsColumn = el('div', 'px-details-column'); productGrid.appendChild(detailsColumn); }
         if (info.parentElement !== detailsColumn) detailsColumn.prepend(info);
 
-        let panel = productGrid.querySelector('.px-left-panel');
-        if (!panel) panel = el('div', 'px-left-panel');
-        if (panel.parentElement !== detailsColumn) detailsColumn.appendChild(panel);
+        // Remove empty overview wrapper if present
+        const overviewWrapper = productGrid.querySelector('.px-product-overview');
+        if (overviewWrapper && overviewWrapper.children.length === 0) overviewWrapper.remove();
 
+        // --- RIGHT SIDE PANEL: Explore services + Key Product Features + Weighing Solutions ---
+        let panel = detailsColumn.querySelector('.px-left-panel');
+        if (!panel) {
+            panel = el('div', 'px-left-panel');
+            detailsColumn.appendChild(panel);
+        }
+
+        // Explore services link
         let leftLink = panel.querySelector('.px-side-link');
         if (!leftLink) {
             leftLink = el('div', 'px-side-link');
@@ -3168,12 +3324,14 @@ Size : 12inc x 14inc
             panel.appendChild(leftLink);
         }
 
+        // Right content wrapper (now actually on right side)
         let rightContent = panel.querySelector('.px-right-content');
         if (!rightContent) {
             rightContent = el('div', 'px-right-content');
             panel.appendChild(rightContent);
         }
 
+        // Key Product Features box
         let box = panel.querySelector('.px-box');
         if (!box) box = el('div', 'px-box');
         if (box.parentElement !== rightContent) rightContent.appendChild(box);
@@ -3187,36 +3345,35 @@ Size : 12inc x 14inc
         });
         box.replaceChildren(el('h2', '', 'Key Product Features'), ul);
 
+        // Weighing Solutions & Support panel
         let services = panel.querySelector('.px-service-panel');
         if (!services) {
             services = el('section', 'px-service-panel');
             services.innerHTML = `
                 <div class="px-service-heading">
-                    <h2>Weighing Solutions & Support</h2>
+                    <h2>Weighing Solutions &amp; Support</h2>
                 </div>
                 <div class="px-service-grid">
                     <div class="px-service-item"><i class="fas fa-compass-drafting"></i><div><b>Product Guidance</b><span>Help choosing the right weighing solution.</span></div></div>
-                    <div class="px-service-item"><i class="fas fa-screwdriver-wrench"></i><div><b>Repair & Maintenance</b><span>Workshop and technical repair support.</span></div></div>
+                    <div class="px-service-item"><i class="fas fa-screwdriver-wrench"></i><div><b>Repair &amp; Maintenance</b><span>Workshop and technical repair support.</span></div></div>
                     <div class="px-service-item"><i class="fas fa-truck-fast"></i><div><b>On-site Service</b><span>Support at your business location.</span></div></div>
                     <div class="px-service-item"><i class="fas fa-headset"></i><div><b>After-sales Assistance</b><span>Speak with our team about your equipment.</span></div></div>
                 </div>`;
         }
         if (services.parentElement !== rightContent) rightContent.appendChild(services);
 
-        // Keep the purchase action prominent, then show the description and video.
-        const actions = info.querySelector('.action-buttons');
+        // Keep video in info
         const video = info.querySelector('.product-video-wrapper');
         if (video && video.parentElement !== info) info.appendChild(video);
+
         return true;
     }
 
-    // product-detail.html builds its content late, so wait for it
     let tries = 0;
     (function wait() {
         if (!apply() && tries++ < 50) setTimeout(wait, 200);
     })();
 
-    // Features and capacity saved in the database
     async function load() {
         const id = new URLSearchParams(location.search).get('id');
         const slug = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '').replace(/\.html$/, '');
