@@ -965,7 +965,16 @@
             font-size: 12px;
         }
 
-        .price-ask-container {
+        /* Completely hide Ask for Price variants */
+        .price-ask-container,
+        .ask-price-big,
+        .ask-price-sub {
+            display: none !important;
+        }
+
+        /* Hide any price block that contains the ask text (fallback) */
+        .product-detail-info .price:has(.ask-price-big),
+        .product-detail-info .price:has(.ask-price-sub) {
             display: none !important;
         }
 
@@ -2342,17 +2351,53 @@
             margin-top: 2px;
         }
 
-        @media (max-width: 1050px) {
-            .product-detail-grid {
-                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-                gap: 20px;
-            }
-        }
-
+        /* ===== MOBILE ORDER FIX ===== */
         @media (max-width: 760px) {
             .product-detail-grid {
                 grid-template-columns: minmax(0, 1fr);
                 gap: 22px;
+            }
+
+            /* Turn grid into a single column flex-like flow via order */
+            .px-gallery-column {
+                display: contents;
+            }
+
+            .gallery-wrapper {
+                order: 1;
+                width: 100%;
+            }
+
+            .px-details-column {
+                display: contents;
+            }
+
+            .px-details-column>.product-detail-info {
+                order: 2;
+                width: 100%;
+            }
+
+            /* Video comes after info */
+            #pxVideoSlot {
+                order: 3;
+                width: 100%;
+            }
+
+            /* Features + services after video */
+            .px-left-panel {
+                order: 4;
+                width: 100%;
+            }
+
+            /* Trust strip at the end */
+            .px-trust-under-gallery {
+                order: 5;
+                width: 100%;
+            }
+
+            /* Make sure inside info the video hidden placeholder doesn't take space */
+            .product-detail-info .product-video-wrapper {
+                display: none !important;
             }
 
             .px-box ul,
@@ -2944,6 +2989,9 @@
             }
             ['.product-detail-info .price', '.whatsapp-buy-btn', '.related-card .price']
                 .forEach(sel => document.querySelectorAll(sel).forEach(strip));
+
+            // Remove any Ask for Price elements entirely
+            document.querySelectorAll('.price-ask-container, .ask-price-big, .ask-price-sub').forEach(el => el.remove());
         })();
 
         (function () {
@@ -3194,8 +3242,6 @@
 
     <script>
 // Product detail page upgrades
-// LEFT: gallery + trust strip + product video
-// RIGHT: product info + Explore services + Key Product Features + Weighing Solutions
 (function () {
     const URL_BASE = 'https://dfmhtzngblbpcrinbtvm.supabase.co/rest/v1/products';
     const KEY = 'sb_publishable_89Q4Lue48wfo8JBYRR8JYQ_3fN8UyJl';
@@ -3238,6 +3284,15 @@
         const info = document.querySelector('.product-detail-info');
         const gallery = document.querySelector('.gallery-wrapper');
         if (!info || !gallery) return false;
+
+        // Remove any Ask for Price elements entirely
+        document.querySelectorAll('.price-ask-container, .ask-price-big, .ask-price-sub').forEach(el => el.remove());
+
+        // Check if price block still says "Ask for Price" -> remove whole block
+        const priceBlock = info.querySelector('.price');
+        if (priceBlock && /ask\s*for\s*price/i.test(priceBlock.textContent)) {
+            priceBlock.remove();
+        }
 
         const desc = info.querySelector('.description');
         const product = Object.assign({
