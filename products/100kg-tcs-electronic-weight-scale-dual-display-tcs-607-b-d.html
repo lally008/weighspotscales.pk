@@ -1058,6 +1058,7 @@ Size : 12inc x 14inc
             border-radius: var(--radius);
             overflow: hidden;
             border: 1px solid var(--border-color);
+            width: 100%;
         }
 
         .product-video-wrapper .video-label {
@@ -2204,66 +2205,6 @@ Size : 12inc x 14inc
             width: 100%;
         }
 
-        /* Video overview links on LEFT under trust strip */
-        .px-video-links {
-            width: 100%;
-            border: 1px solid #e2e8f0;
-            border-radius: 13px;
-            background: #f7faff;
-            padding: 16px 18px;
-        }
-
-        .px-video-links h3 {
-            font-size: 14px;
-            color: #033378;
-            margin: 0 0 12px;
-            text-transform: uppercase;
-            letter-spacing: .55px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .px-video-links .px-video-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .px-video-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 16px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: 700;
-            color: #fff;
-            text-decoration: none;
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-
-        .px-video-links a:hover {
-            transform: translateY(-2px);
-            opacity: 0.92;
-        }
-
-        .px-video-links a.yt {
-            background: #ff0000;
-        }
-
-        .px-video-links a.tt {
-            background: #000000;
-        }
-
-        .px-video-links a.fb {
-            background: #1877f2;
-        }
-
-        .px-video-links a.ig {
-            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-        }
-
         /* Explore services link - right side, original position */
         .px-side-link {
             padding: 16px 18px;
@@ -2540,7 +2481,7 @@ Size : 12inc x 14inc
     <section class="product-detail-section">
         <div class="product-detail-grid animate-on-load">
 
-            <!-- LEFT COLUMN: gallery + trust strip + video overview links -->
+            <!-- LEFT COLUMN: gallery + trust strip + product video -->
             <div class="px-gallery-column">
                 <div class="gallery-wrapper">
                     <div class="product-detail-image" id="galleryStage">
@@ -2571,24 +2512,18 @@ Size : 12inc x 14inc
                     <div class="trust-item"><i class="fas fa-award"></i> 20+ Years Experience</div>
                 </div>
 
-                <!-- Video Overview links beneath trust strip (LEFT) -->
-                <div class="px-video-links">
-                    <h3><i class="fas fa-video"></i> Video Overview</h3>
-                    <div class="px-video-grid">
-                        <a href="https://youtube.com/@weighspotscaleslahore4245" target="_blank" class="yt">
-                            <i class="fab fa-youtube"></i> YouTube
-                        </a>
-                        <a href="https://www.tiktok.com/@weighspotscaleslahore" target="_blank" class="tt">
-                            <i class="fab fa-tiktok"></i> TikTok
-                        </a>
-                        <a href="https://www.facebook.com/weightonscaleslahore" target="_blank" class="fb">
-                            <i class="fab fa-facebook-f"></i> Facebook
-                        </a>
-                        <a href="https://www.instagram.com/weighspot.scales.lhr" target="_blank" class="ig">
-                            <i class="fab fa-instagram"></i> Instagram
-                        </a>
-                    </div>
-                </div>
+                <!-- Product video (JS moves <div class="product-video-wrapper">
+      <div class="video-label"><i class="fab fa-youtube"></i> Watch on YouTube</div>
+      <div class="video-embed-container">
+        <iframe 
+          src="https://www.youtube.com/embed/bTN9JNys2ww"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div> wrapper here) -->
+                <div id="pxVideoSlot"></div>
             </div>
 
             <!-- RIGHT COLUMN: product info + features/services -->
@@ -3295,10 +3230,20 @@ Size : 12inc x 14inc
 
     <script>
 // Product detail page upgrades
-// - LEFT: gallery + trust strip + Video Overview links (YouTube/TikTok/Facebook/Instagram)
-// - RIGHT: Explore services + Key Product Features + Weighing Solutions
+// - LEFT: gallery + trust strip + product video (<div class="product-video-wrapper">
+      <div class="video-label"><i class="fab fa-youtube"></i> Watch on YouTube</div>
+      <div class="video-embed-container">
+        <iframe 
+          src="https://www.youtube.com/embed/bTN9JNys2ww"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div> wrapper moved here)
+// - RIGHT: Explore services (original position) + Key Product Features + Weighing Solutions
 (function () {
-    const URL_BASE = 'https://dfmhtzngblbpcrinbtvm.supabase.co/rest/v1/products';
+    const URL_BASE = 'https://dfmhtzblbpcrinbtvm.supabase.co/rest/v1/products';
     const KEY = 'sb_publishable_89Q4Lue48wfo8JBYRR8JYQ_3fN8UyJl';
 
     const el = (tag, cls, text) => {
@@ -3349,13 +3294,24 @@ Size : 12inc x 14inc
         const productGrid = document.querySelector('.product-detail-grid');
         if (!productGrid) return false;
 
-        // ===== LEFT: gallery + trust strip (video links already in HTML) =====
+        // ===== LEFT: gallery + trust strip + product video =====
         let galleryColumn = productGrid.querySelector('.px-gallery-column');
         if (!galleryColumn) { galleryColumn = el('div', 'px-gallery-column'); productGrid.prepend(galleryColumn); }
         if (gallery.parentElement !== galleryColumn) galleryColumn.appendChild(gallery);
 
         const trustStrip = productGrid.querySelector('.trust-strip.px-trust-under-gallery');
         if (trustStrip && trustStrip.parentElement !== galleryColumn) galleryColumn.appendChild(trustStrip);
+
+        // Move the product video wrapper to LEFT under trust strip
+        const video = info.querySelector('.product-video-wrapper');
+        if (video) {
+            const slot = document.getElementById('pxVideoSlot');
+            if (slot) {
+                if (video.parentElement !== slot) slot.appendChild(video);
+            } else if (video.parentElement !== galleryColumn) {
+                galleryColumn.appendChild(video);
+            }
+        }
 
         // ===== RIGHT: product info =====
         let detailsColumn = productGrid.querySelector('.px-details-column');
@@ -3384,14 +3340,12 @@ Size : 12inc x 14inc
             detailsColumn.appendChild(panel);
         }
 
-        // Explore services link at TOP of right panel (original position)
         let leftLink = panel.querySelector('.px-side-link');
         if (!leftLink) {
             leftLink = el('div', 'px-side-link');
             leftLink.innerHTML = '<a href="/services.html">Explore services <i class="fas fa-arrow-right"></i></a>';
             panel.appendChild(leftLink);
         }
-        // Make sure it's first child in panel
         if (panel.firstElementChild !== leftLink) panel.prepend(leftLink);
 
         let rightContent = panel.querySelector('.px-right-content');
@@ -3428,9 +3382,6 @@ Size : 12inc x 14inc
                 </div>`;
         }
         if (services.parentElement !== rightContent) rightContent.appendChild(services);
-
-        const video = info.querySelector('.product-video-wrapper');
-        if (video && video.parentElement !== info) info.appendChild(video);
 
         return true;
     }
