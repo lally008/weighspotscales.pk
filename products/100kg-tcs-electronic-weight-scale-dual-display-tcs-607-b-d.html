@@ -2173,6 +2173,31 @@ Size : 12inc x 14inc
                 scroll-behavior: auto !important;
             }
         }
+    
+        /* ===== PRODUCT DETAIL LEFT SUPPORT PANEL ===== */
+        .px-left-panel{display:grid;gap:14px;margin-top:4px}
+        .px-box{border:1px solid #dbe5f5;background:linear-gradient(145deg,#f7faff,#fff);border-radius:13px;padding:17px 18px}
+        .px-box h2{font-size:14px;color:#033378;margin:0 0 12px;text-transform:uppercase;letter-spacing:.55px}
+        .px-box ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 14px}
+        .px-box li{position:relative;padding:2px 0 2px 27px;font-size:13px;line-height:1.5;color:#354052;overflow-wrap:anywhere}
+        .px-box li::before{content:'\\2713';position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:#e5f0ff;color:#044ca1;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+        .px-box strong{color:#033378}
+        .px-service-panel{border:1px solid #e2e8f0;border-radius:13px;background:#fff;padding:15px}
+        .px-service-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+        .px-service-heading h2{font-size:14px;color:#033378;margin:0}
+        .px-service-heading a{font-size:12px;font-weight:700;color:#044ca1;white-space:nowrap}
+        .px-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+        .px-service-item{display:flex;align-items:flex-start;gap:9px;padding:10px;border-radius:9px;background:#f5f8fc;min-width:0}
+        .px-service-item i{color:#044ca1;font-size:15px;margin-top:2px;width:18px;text-align:center}
+        .px-service-item b{display:block;font-size:12px;color:#1f2937;line-height:1.35}
+        .px-service-item span{display:block;font-size:11px;color:#667085;line-height:1.4;margin-top:2px}
+        .px-availability{display:flex;flex-direction:column;gap:5px;width:100%}
+        .px-availability strong{display:flex;align-items:center;gap:8px;color:#155e75;font-size:15px}
+        .px-availability strong i{color:#0e7490}
+        .px-availability span{font-size:12.5px;color:#596579}
+        @media(max-width:700px){.px-box ul,.px-service-grid{grid-template-columns:1fr 1fr}.px-left-panel{margin-top:12px}}
+        @media(max-width:420px){.px-box ul,.px-service-grid{grid-template-columns:1fr}}
+
     </style>
 </head>
 
@@ -3021,6 +3046,159 @@ Size : 12inc x 14inc
 
     <script src="/search-suggest.js"></script>
 
+    <script>
+// Product detail page upgrades
+(function () {
+    const URL_BASE = 'https://dfmhtzngblbpcrinbtvm.supabase.co/rest/v1/products';
+    const KEY = 'sb_publishable_89Q4Lue48wfo8JBYRR8JYQ_3fN8UyJl';
+
+    const el = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+    };
+
+    const LABELS = 'Model|Capacity|Accuracy|Readability|Resolution|Display|Platform Size|Platform|Pan Size|Size|Material|Battery|Power|Units?|Functions?';
+    // Store-wide points, used only to fill empty lines. Edit as you like.
+    const DEFAULTS = ['Genuine, quality product', 'After-sales repair support', 'Expert guidance on WhatsApp'];
+
+    // Points: admin features first, then "Label: value" text in the description,
+    // then the weight range in the name, then the store defaults.
+    function points(p, max) {
+        const list = [], used = new Set();
+        const add = (label, value) => {
+            const key = (label || value).toLowerCase();
+            if (list.length < max && value && !used.has(key)) { used.add(key); list.push([label, value]); }
+        };
+        (p.features || []).filter(Boolean).forEach(f => {
+            const i = f.indexOf(':');
+            i > 0 ? add(f.slice(0, i).trim(), f.slice(i + 1).trim()) : add('', f.trim());
+        });
+        const text = String(p.description || '').replace(/<[^>]*>/g, '\n').replace(/[*_~#•]/g, '');
+        if (p.capacity) add('Capacity', p.capacity);
+        const re = new RegExp(`\\b(${LABELS})\\s*:\\s*(.*?)(?=\\s*\\b(?:${LABELS})\\s*:|\\n|$)`, 'gi');
+        for (const m of text.matchAll(re)) {
+            if (m[1].toLowerCase() !== 'model') add(m[1], m[2].trim().slice(0, 40));
+        }
+        const range = `${p.name || ''}\n${text}`.match(/(\d+(?:\.\d+)?\s*(?:mg|gm|g|kg))\s*x\s*(\d+(?:\.\d+)?\s*(?:gm|g|kg|ton))/i);
+        if (range) { add('Accuracy', range[1]); add('Capacity', range[2]); }
+        DEFAULTS.forEach(d => { if (list.length < 3) add('', d); });
+        return list;
+    }
+
+    document.head.appendChild(el('style', '', `
+        .px-stock{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#0e7490;font-size:14px}
+        .px-stock::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+        .px-note{width:100%;font-size:12.5px;color:#596579}
+        .px-availability{display:flex;flex-direction:column;gap:5px;width:100%}
+        .px-availability strong{display:flex;align-items:center;gap:8px;color:#155e75;font-size:15px}
+        .px-availability strong i{color:#0e7490}
+        .px-availability span{font-size:12.5px;color:#596579}`));
+
+    let data = {};
+
+    function apply() {
+        const info = document.querySelector('.product-detail-info');
+        const gallery = document.querySelector('.gallery-wrapper');
+        if (!info || !gallery) return false;
+
+        const banner = info.querySelector('.price-ask-container');
+        const buy = info.querySelector('.whatsapp-buy-btn');
+        // Only the Ask for Price state gets the availability banner.
+        // Never overwrite the In Stock / Out of Stock state selected in admin.
+        if (banner) {
+            banner.replaceChildren(
+                Object.assign(el('div', 'px-availability'), {
+                    innerHTML: '<strong><i class="fas fa-circle-check"></i> Ask for Price</strong><span>Contact Weighspot for a quotation and current availability.</span>'
+                })
+            );
+            if (buy) buy.replaceChildren(el('i', 'fab fa-whatsapp'), ' Ask for Price on WhatsApp');
+            const mobile = document.getElementById('mbPrice');
+            if (mobile) mobile.textContent = 'Ask for Price';
+        }
+
+        const desc = info.querySelector('.description');
+        const product = Object.assign({
+            name: (info.querySelector('h1') || {}).textContent,
+            description: desc ? desc.innerText : ''
+        }, data);
+
+        let panel = gallery.querySelector('.px-left-panel');
+        if (!panel) {
+            panel = el('div', 'px-left-panel');
+            gallery.appendChild(panel);
+        }
+
+        let box = panel.querySelector('.px-box');
+        if (!box) {
+            box = el('div', 'px-box');
+            panel.appendChild(box);
+        }
+
+        const ul = el('ul');
+        points(product, 6).forEach(([label, value]) => {
+            const li = el('li');
+            if (label) li.append(el('strong', '', label + ': '));
+            li.append(value);
+            ul.appendChild(li);
+        });
+        box.replaceChildren(el('h2', '', 'Key Product Features'), ul);
+
+        let services = panel.querySelector('.px-service-panel');
+        if (!services) {
+            services = el('section', 'px-service-panel');
+            services.innerHTML = `
+                <div class="px-service-heading">
+                    <h2>Weighing Solutions & Support</h2>
+                    <a href="/services.html">Explore services <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="px-service-grid">
+                    <div class="px-service-item"><i class="fas fa-compass-drafting"></i><div><b>Product Guidance</b><span>Help choosing the right weighing solution.</span></div></div>
+                    <div class="px-service-item"><i class="fas fa-screwdriver-wrench"></i><div><b>Repair & Maintenance</b><span>Workshop and technical repair support.</span></div></div>
+                    <div class="px-service-item"><i class="fas fa-truck-fast"></i><div><b>On-site Service</b><span>Support at your business location.</span></div></div>
+                    <div class="px-service-item"><i class="fas fa-headset"></i><div><b>After-sales Assistance</b><span>Speak with our team about your equipment.</span></div></div>
+                </div>`;
+            panel.appendChild(services);
+        }
+
+        // Keep the purchase action prominent, then show the description and video.
+        const actions = info.querySelector('.action-buttons');
+        const video = info.querySelector('.product-video-wrapper');
+        if (actions && box.parentElement === panel) {
+            actions.style.order = '6';
+        }
+        if (video) info.appendChild(video);
+        return true;
+    }
+
+    // product-detail.html builds its content late, so wait for it
+    let tries = 0;
+    (function wait() {
+        if (!apply() && tries++ < 50) setTimeout(wait, 200);
+    })();
+
+    // Features and capacity saved in the database
+    async function load() {
+        const id = new URLSearchParams(location.search).get('id');
+        const slug = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '').replace(/\.html$/, '');
+        const filter = id ? 'id=eq.' + encodeURIComponent(id) : 'slug=eq.' + encodeURIComponent(slug);
+        try {
+            const res = await fetch(`${URL_BASE}?select=*&${filter}`, { headers: { apikey: KEY } });
+            const p = (await res.json())[0];
+            if (!p) return;
+            data = { capacity: p.capacity, features: p.features };
+            tries = 0;
+            (function wait() {
+                if (!apply() && tries++ < 50) setTimeout(wait, 200);
+            })();
+        } catch (e) {
+            console.warn('Product features not loaded:', e);
+        }
+    }
+    load();
+})();
+    </script>
 </body>
 
 </html>

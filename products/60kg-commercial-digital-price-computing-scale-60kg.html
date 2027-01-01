@@ -3095,15 +3095,17 @@
 
         const banner = info.querySelector('.price-ask-container');
         const buy = info.querySelector('.whatsapp-buy-btn');
+        // Only the Ask for Price state gets the availability banner.
+        // Never overwrite the In Stock / Out of Stock state selected in admin.
         if (banner) {
             banner.replaceChildren(
                 Object.assign(el('div', 'px-availability'), {
-                    innerHTML: '<strong><i class="fas fa-circle-check"></i> Check Product Availability</strong><span>Contact Weighspot for current availability and a quotation.</span>'
+                    innerHTML: '<strong><i class="fas fa-circle-check"></i> Ask for Price</strong><span>Contact Weighspot for a quotation and current availability.</span>'
                 })
             );
-            if (buy) buy.replaceChildren(el('i', 'fab fa-whatsapp'), ' Request Price & Availability');
+            if (buy) buy.replaceChildren(el('i', 'fab fa-whatsapp'), ' Ask for Price on WhatsApp');
             const mobile = document.getElementById('mbPrice');
-            if (mobile) mobile.textContent = 'Check Availability';
+            if (mobile) mobile.textContent = 'Ask for Price';
         }
 
         const desc = info.querySelector('.description');
