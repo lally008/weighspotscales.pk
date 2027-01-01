@@ -973,7 +973,6 @@
             display: none !important;
         }
 
-        /* Hide price block if it contains ask-for-price wording */
         .product-detail-info .price.is-ask {
             display: none !important;
         }
@@ -2202,6 +2201,7 @@
             width: 100%;
         }
 
+        /* Explore services link - placed between Key Features and Weighing Solutions */
         .px-side-link {
             padding: 16px 18px;
             border: 1px solid #dbe5f5;
@@ -3226,7 +3226,8 @@
 
     <script>
 // ===== PRODUCT DETAIL PAGE UPGRADES =====
-// - Remove "Ask for Price" completely (MutationObserver keeps it removed)
+// - Explore services placed between Key Product Features and Weighing Solutions
+// - "Ask for Price" permanently removed (MutationObserver)
 // - Mobile order: image -> details -> video -> features/services -> trust strip
 (function () {
     const URL_BASE = 'https://dfmhtzngblbpcrinbtvm.supabase.co/rest/v1/products';
@@ -3270,17 +3271,14 @@
     function purgeAskForPrice(root) {
         const scope = root || document;
 
-        // Remove known classes outright
         scope.querySelectorAll('.price-ask-container, .ask-price-big, .ask-price-sub, .px-availability').forEach(n => n.remove());
 
-        // Walk any element that contains "Ask for Price" text and remove its smallest container
         const text = 'ask for price';
         const candidates = scope.querySelectorAll('.product-detail-info .price, .product-detail-info *');
         candidates.forEach(node => {
-            if (node.children.length > 0) return; // only leaf-ish nodes first
+            if (node.children.length > 0) return;
             const txt = (node.textContent || '').toLowerCase();
             if (txt.includes(text)) {
-                // Remove up to 2 levels up if it still is within price area
                 let target = node;
                 for (let i = 0; i < 2; i++) {
                     const p = target.parentElement;
@@ -3292,7 +3290,6 @@
             }
         });
 
-        // Remove price blocks that now became empty
         scope.querySelectorAll('.product-detail-info .price').forEach(pb => {
             if (!pb.children.length && !pb.textContent.trim()) pb.remove();
         });
@@ -3303,7 +3300,6 @@
         const gallery = document.querySelector('.gallery-wrapper');
         if (!info || !gallery) return false;
 
-        // Purge ask-for-price right away
         purgeAskForPrice(document);
 
         const desc = info.querySelector('.description');
@@ -3339,7 +3335,7 @@
         const overviewWrapper = productGrid.querySelector('.px-product-overview');
         if (overviewWrapper && overviewWrapper.children.length === 0) overviewWrapper.remove();
 
-        // Ensure green In Stock pill exists (after model number)
+        // Ensure green In Stock pill exists
         if (!info.querySelector('.px-instock-pill')) {
             const pill = el('div', 'px-instock-pill');
             pill.innerHTML = '<i class="fas fa-circle-check"></i> In Stock <small>&middot; Available for order</small>';
@@ -3348,7 +3344,7 @@
             else info.prepend(pill);
         }
 
-        // ===== RIGHT PANEL: Explore services + Key Product Features + Weighing Solutions =====
+        // ===== RIGHT PANEL =====
         let panel = detailsColumn.querySelector('.px-left-panel');
         if (!panel) {
             panel = el('div', 'px-left-panel');
@@ -3361,14 +3357,7 @@
             panel.appendChild(rightContent);
         }
 
-        let leftLink = panel.querySelector('.px-side-link');
-        if (!leftLink) {
-            leftLink = el('div', 'px-side-link');
-            leftLink.innerHTML = '<a href="/services.html">Explore services <i class="fas fa-arrow-right"></i></a>';
-            panel.appendChild(leftLink);
-        }
-        if (panel.firstElementChild !== leftLink) panel.prepend(leftLink);
-
+        // 1) Key Product Features box
         let box = panel.querySelector('.px-box');
         if (!box) box = el('div', 'px-box');
         if (box.parentElement !== rightContent) rightContent.appendChild(box);
@@ -3382,6 +3371,18 @@
         });
         box.replaceChildren(el('h2', '', 'Key Product Features'), ul);
 
+        // 2) Explore services link (between features and solutions)
+        let leftLink = panel.querySelector('.px-side-link');
+        if (!leftLink) {
+            leftLink = el('div', 'px-side-link');
+            leftLink.innerHTML = '<a href="/services.html">Explore services <i class="fas fa-arrow-right"></i></a>';
+            panel.appendChild(leftLink);
+        }
+        // Ensure it sits inside rightContent, after the features box
+        if (leftLink.parentElement !== rightContent) rightContent.appendChild(leftLink);
+        if (box.nextElementSibling !== leftLink) box.insertAdjacentElement('afterend', leftLink);
+
+        // 3) Weighing Solutions & Support panel
         let services = panel.querySelector('.px-service-panel');
         if (!services) {
             services = el('section', 'px-service-panel');
@@ -3397,20 +3398,20 @@
                 </div>`;
         }
         if (services.parentElement !== rightContent) rightContent.appendChild(services);
+        // Ensure it sits after the explore link
+        if (leftLink.nextElementSibling !== services) leftLink.insertAdjacentElement('afterend', services);
 
-        // Final purge (in case server injected anything late)
         setTimeout(() => purgeAskForPrice(document), 50);
         setTimeout(() => purgeAskForPrice(document), 400);
 
         return true;
     }
 
-    // Keep watching and purge any late-injected "Ask for Price"
+    // MutationObserver to keep Ask-for-Price purged
     (function startObserver() {
         const target = document.body;
         if (!target) return;
         const obs = new MutationObserver(() => {
-            // quick check only if the phrase exists
             if (/ask\s*for\s*price/i.test(target.textContent || '')) {
                 purgeAskForPrice(target);
             }
