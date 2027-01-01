@@ -3230,20 +3230,10 @@ Size : 12inc x 14inc
 
     <script>
 // Product detail page upgrades
-// - LEFT: gallery + trust strip + product video (<div class="product-video-wrapper">
-      <div class="video-label"><i class="fab fa-youtube"></i> Watch on YouTube</div>
-      <div class="video-embed-container">
-        <iframe 
-          src="https://www.youtube.com/embed/bTN9JNys2ww"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen 
-          loading="lazy">
-        </iframe>
-      </div>
-    </div> wrapper moved here)
-// - RIGHT: Explore services (original position) + Key Product Features + Weighing Solutions
+// LEFT: gallery + trust strip + product video
+// RIGHT: product info + Explore services + Key Product Features + Weighing Solutions
 (function () {
-    const URL_BASE = 'https://dfmhtzblbpcrinbtvm.supabase.co/rest/v1/products';
+    const URL_BASE = 'https://dfmhtzngblbpcrinbtvm.supabase.co/rest/v1/products';
     const KEY = 'sb_publishable_89Q4Lue48wfo8JBYRR8JYQ_3fN8UyJl';
 
     const el = (tag, cls, text) => {
@@ -3302,15 +3292,11 @@ Size : 12inc x 14inc
         const trustStrip = productGrid.querySelector('.trust-strip.px-trust-under-gallery');
         if (trustStrip && trustStrip.parentElement !== galleryColumn) galleryColumn.appendChild(trustStrip);
 
-        // Move the product video wrapper to LEFT under trust strip
+        // Move product video wrapper to LEFT under trust strip
         const video = info.querySelector('.product-video-wrapper');
         if (video) {
             const slot = document.getElementById('pxVideoSlot');
-            if (slot) {
-                if (video.parentElement !== slot) slot.appendChild(video);
-            } else if (video.parentElement !== galleryColumn) {
-                galleryColumn.appendChild(video);
-            }
+            if (slot && video.parentElement !== slot) slot.appendChild(video);
         }
 
         // ===== RIGHT: product info =====
@@ -3333,13 +3319,20 @@ Size : 12inc x 14inc
             else info.prepend(pill);
         }
 
-        // ===== RIGHT PANEL: Explore services (original position) + features + services =====
+        // ===== RIGHT PANEL: Explore services + Key Product Features + Weighing Solutions =====
         let panel = detailsColumn.querySelector('.px-left-panel');
         if (!panel) {
             panel = el('div', 'px-left-panel');
             detailsColumn.appendChild(panel);
         }
 
+        let rightContent = panel.querySelector('.px-right-content');
+        if (!rightContent) {
+            rightContent = el('div', 'px-right-content');
+            panel.appendChild(rightContent);
+        }
+
+        // Explore services link (original position - top of right panel)
         let leftLink = panel.querySelector('.px-side-link');
         if (!leftLink) {
             leftLink = el('div', 'px-side-link');
@@ -3348,12 +3341,7 @@ Size : 12inc x 14inc
         }
         if (panel.firstElementChild !== leftLink) panel.prepend(leftLink);
 
-        let rightContent = panel.querySelector('.px-right-content');
-        if (!rightContent) {
-            rightContent = el('div', 'px-right-content');
-            panel.appendChild(rightContent);
-        }
-
+        // Key Product Features box
         let box = panel.querySelector('.px-box');
         if (!box) box = el('div', 'px-box');
         if (box.parentElement !== rightContent) rightContent.appendChild(box);
@@ -3367,6 +3355,7 @@ Size : 12inc x 14inc
         });
         box.replaceChildren(el('h2', '', 'Key Product Features'), ul);
 
+        // Weighing Solutions & Support panel
         let services = panel.querySelector('.px-service-panel');
         if (!services) {
             services = el('section', 'px-service-panel');
