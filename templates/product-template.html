@@ -524,7 +524,7 @@
 
         .product-detail-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
             gap: 28px;
             background: var(--white);
             border-radius: var(--radius);
@@ -2163,7 +2163,10 @@
         }
     
         /* ===== PRODUCT DETAIL LEFT SUPPORT PANEL ===== */
-        .px-left-panel{display:grid;gap:14px;margin-top:4px}
+        .px-left-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:0;align-content:start;min-width:0}
+        .px-side-link{padding:14px 15px;border:1px solid #dbe5f5;background:#f7faff;border-radius:13px}
+        .px-side-link a{display:inline-flex;align-items:center;gap:7px;color:#044ca1;font-size:12px;font-weight:700;text-decoration:none}
+        .px-right-content{display:grid;gap:14px;min-width:0}
         .px-box{border:1px solid #dbe5f5;background:linear-gradient(145deg,#f7faff,#fff);border-radius:13px;padding:17px 18px}
         .px-box h2{font-size:14px;color:#033378;margin:0 0 12px;text-transform:uppercase;letter-spacing:.55px}
         .px-box ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 14px}
@@ -2173,7 +2176,7 @@
         .px-service-panel{border:1px solid #e2e8f0;border-radius:13px;background:#fff;padding:15px}
         .px-service-heading{display:flex;align-items:center;justify-content:flex-start;gap:14px;margin-bottom:12px}
         .px-service-heading h2{font-size:14px;color:#033378;margin:0}
-        .px-service-heading a{order:-1;font-size:12px;font-weight:700;color:#044ca1;white-space:nowrap}
+        .px-service-heading a{font-size:12px;font-weight:700;color:#044ca1;white-space:nowrap}
         .px-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
         .px-service-item{display:flex;align-items:flex-start;gap:9px;padding:10px;border-radius:9px;background:#f5f8fc;min-width:0}
         .px-service-item i{color:#044ca1;font-size:15px;margin-top:2px;width:18px;text-align:center}
@@ -2183,7 +2186,7 @@
         .px-availability strong{display:flex;align-items:center;gap:8px;color:#155e75;font-size:15px}
         .px-availability strong i{color:#0e7490}
         .px-availability span{font-size:12.5px;color:#596579}
-        @media(max-width:700px){.px-box ul,.px-service-grid{grid-template-columns:1fr 1fr}.px-left-panel{margin-top:12px}}
+        @media(max-width:900px){.product-detail-grid{grid-template-columns:1fr}.px-product-overview{display:grid;grid-template-columns:1fr 1fr;gap:18px}.px-left-panel{grid-template-columns:1fr}}@media(max-width:700px){.px-product-overview{grid-template-columns:1fr}.px-box ul,.px-service-grid{grid-template-columns:1fr 1fr}}
         @media(max-width:420px){.px-box ul,.px-service-grid{grid-template-columns:1fr}}
 
     </style>
@@ -3098,17 +3101,29 @@
             description: desc ? desc.innerText : ''
         }, data);
 
-        let panel = gallery.querySelector('.px-left-panel');
+        const productGrid = document.querySelector('.product-detail-grid');
+        let panel = productGrid.querySelector('.px-left-panel');
         if (!panel) {
             panel = el('div', 'px-left-panel');
-            gallery.appendChild(panel);
+            productGrid.appendChild(panel);
+        }
+
+        let leftLink = panel.querySelector('.px-side-link');
+        if (!leftLink) {
+            leftLink = el('div', 'px-side-link');
+            leftLink.innerHTML = '<a href="/services.html">Explore services <i class="fas fa-arrow-right"></i></a>';
+            panel.appendChild(leftLink);
+        }
+
+        let rightContent = panel.querySelector('.px-right-content');
+        if (!rightContent) {
+            rightContent = el('div', 'px-right-content');
+            panel.appendChild(rightContent);
         }
 
         let box = panel.querySelector('.px-box');
-        if (!box) {
-            box = el('div', 'px-box');
-            panel.appendChild(box);
-        }
+        if (!box) box = el('div', 'px-box');
+        if (box.parentElement !== rightContent) rightContent.appendChild(box);
 
         const ul = el('ul');
         points(product, 6).forEach(([label, value]) => {
@@ -3125,7 +3140,6 @@
             services.innerHTML = `
                 <div class="px-service-heading">
                     <h2>Weighing Solutions & Support</h2>
-                    <a href="/services.html">Explore services <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="px-service-grid">
                     <div class="px-service-item"><i class="fas fa-compass-drafting"></i><div><b>Product Guidance</b><span>Help choosing the right weighing solution.</span></div></div>
@@ -3133,8 +3147,8 @@
                     <div class="px-service-item"><i class="fas fa-truck-fast"></i><div><b>On-site Service</b><span>Support at your business location.</span></div></div>
                     <div class="px-service-item"><i class="fas fa-headset"></i><div><b>After-sales Assistance</b><span>Speak with our team about your equipment.</span></div></div>
                 </div>`;
-            panel.appendChild(services);
         }
+        if (services.parentElement !== rightContent) rightContent.appendChild(services);
 
         // Keep the purchase action prominent, then show the description and video.
         const actions = info.querySelector('.action-buttons');
