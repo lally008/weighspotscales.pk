@@ -2174,32 +2174,85 @@ Size : 12inc x 14inc
             }
         }
     
-        /* ===== PRODUCT DETAIL LEFT SUPPORT PANEL ===== */
-        .px-left-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:0;align-content:start;min-width:0}
-        .px-side-link{padding:14px 15px;border:1px solid #dbe5f5;background:#f7faff;border-radius:13px}
-        .px-side-link a{display:inline-flex;align-items:center;gap:7px;color:#044ca1;font-size:12px;font-weight:700;text-decoration:none}
-        .px-right-content{display:grid;gap:14px;min-width:0}
-        .px-box{border:1px solid #dbe5f5;background:linear-gradient(145deg,#f7faff,#fff);border-radius:13px;padding:17px 18px}
-        .px-box h2{font-size:14px;color:#033378;margin:0 0 12px;text-transform:uppercase;letter-spacing:.55px}
-        .px-box ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 14px}
-        .px-box li{position:relative;padding:2px 0 2px 27px;font-size:13px;line-height:1.5;color:#354052;overflow-wrap:anywhere}
-        .px-box li::before{content:'✓';position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:#e5f0ff;color:#044ca1;font-size:11px;font-weight:800;line-height:18px;text-align:center}
-        .px-box strong{color:#033378}
-        .px-service-panel{border:1px solid #e2e8f0;border-radius:13px;background:#fff;padding:15px}
-        .px-service-heading{display:flex;align-items:center;justify-content:flex-start;gap:14px;margin-bottom:12px}
-        .px-service-heading h2{font-size:14px;color:#033378;margin:0}
-        .px-service-heading a{font-size:12px;font-weight:700;color:#044ca1;white-space:nowrap}
-        .px-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-        .px-service-item{display:flex;align-items:flex-start;gap:9px;padding:10px;border-radius:9px;background:#f5f8fc;min-width:0}
-        .px-service-item i{color:#044ca1;font-size:15px;margin-top:2px;width:18px;text-align:center}
-        .px-service-item b{display:block;font-size:12px;color:#1f2937;line-height:1.35}
-        .px-service-item span{display:block;font-size:11px;color:#667085;line-height:1.4;margin-top:2px}
-        .px-availability{display:flex;flex-direction:column;gap:5px;width:100%}
-        .px-availability strong{display:flex;align-items:center;gap:8px;color:#155e75;font-size:15px}
-        .px-availability strong i{color:#0e7490}
-        .px-availability span{font-size:12.5px;color:#596579}
-        @media(max-width:900px){.product-detail-grid{grid-template-columns:1fr}.px-product-overview{display:grid;grid-template-columns:1fr 1fr;gap:18px}.px-left-panel{grid-template-columns:1fr}}@media(max-width:700px){.px-product-overview{grid-template-columns:1fr}.px-box ul,.px-service-grid{grid-template-columns:1fr 1fr}}
-        @media(max-width:420px){.px-box ul,.px-service-grid{grid-template-columns:1fr}}
+        /* ===== PRODUCT OVERVIEW LEFT / FEATURES AND SERVICES RIGHT ===== */
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+            gap: 30px;
+            align-items: start;
+        }
+        /* LEFT COLUMN: keep the complete product overview together. */
+        .px-product-overview {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 22px;
+            min-width: 0;
+            width: 100%;
+        }
+        .px-product-overview > .gallery-wrapper,
+        .px-product-overview > .product-detail-info {
+            min-width: 0;
+            width: 100%;
+        }
+        /* RIGHT COLUMN: Explore Services, features and all support points. */
+        .px-left-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+            align-content: start;
+            min-width: 0;
+            width: 100%;
+        }
+        .px-side-link {
+            padding: 16px 18px;
+            border: 1px solid #dbe5f5;
+            background: #f7faff;
+            border-radius: 13px;
+        }
+        .px-side-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #044ca1;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .px-right-content { display: grid; gap: 14px; min-width: 0; }
+        .px-box {
+            width: 100%;
+            border: 1px solid #dbe5f5;
+            background: linear-gradient(145deg,#f7faff,#fff);
+            border-radius: 13px;
+            padding: 20px;
+        }
+        .px-box h2 { font-size: 15px; color: #033378; margin: 0 0 14px; text-transform: uppercase; letter-spacing: .55px; }
+        .px-box ul { list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 14px; }
+        .px-box li { position: relative; padding: 2px 0 2px 27px; font-size: 13px; line-height: 1.55; color: #354052; overflow-wrap: anywhere; }
+        .px-box li::before { content: '✓'; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #e5f0ff; color: #044ca1; font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; }
+        .px-box strong { color: #033378; }
+        .px-service-panel { width: 100%; border: 1px solid #e2e8f0; border-radius: 13px; background: #fff; padding: 18px; }
+        .px-service-heading { display: flex; align-items: center; justify-content: flex-start; gap: 14px; margin-bottom: 13px; }
+        .px-service-heading h2 { font-size: 15px; color: #033378; margin: 0; }
+        .px-service-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+        .px-service-item { display: flex; align-items: flex-start; gap: 9px; padding: 11px; border-radius: 9px; background: #f5f8fc; min-width: 0; }
+        .px-service-item i { color: #044ca1; font-size: 15px; margin-top: 2px; width: 18px; text-align: center; flex: 0 0 18px; }
+        .px-service-item b { display: block; font-size: 12px; color: #1f2937; line-height: 1.35; }
+        .px-service-item span { display: block; font-size: 11px; color: #667085; line-height: 1.4; margin-top: 2px; }
+        @media (max-width: 1050px) {
+            .product-detail-grid { grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); gap: 20px; padding: 22px; }
+            .px-product-overview { display: flex; flex-direction: column; }
+        }
+        @media (max-width: 760px) {
+            .product-detail-grid { grid-template-columns: minmax(0,1fr); padding: 18px; gap: 22px; }
+            .px-product-overview { display: flex; flex-direction: column; }
+            .px-box ul, .px-service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        }
+        @media (max-width: 480px) {
+            .px-box ul, .px-service-grid { grid-template-columns: minmax(0,1fr); }
+        }
+
 
     </style>
 </head>
@@ -2301,6 +2354,7 @@ Size : 12inc x 14inc
     <!-- ===== PRODUCT DETAIL ===== -->
     <section class="product-detail-section">
         <div class="product-detail-grid animate-on-load">
+            <div class="px-product-overview">
             <div class="gallery-wrapper">
                 <div class="product-detail-image" id="galleryStage">
                     <img id="mainProductImage" src="https://blue-paper-cf9a.weighspotscaleslahore.workers.dev/image/products/1790092421624_xwjj37f8.png" alt="100KG Electronic Weight Scale Dual Display">
@@ -2362,6 +2416,7 @@ Size : 12inc x 14inc
                     <div class="trust-item"><i class="fas fa-award"></i> 20+ Years Experience</div>
                 </div>
             </div>
+            </div><!-- /.px-product-overview -->
         </div>
     </section>
 
@@ -3128,11 +3183,24 @@ Size : 12inc x 14inc
         }, data);
 
         const productGrid = document.querySelector('.product-detail-grid');
+        if (!productGrid) return false;
+
+        // Keep the complete product overview (gallery, product details, description and video) on the left.
+        let overview = productGrid.querySelector('.px-product-overview');
+        if (!overview) {
+            overview = el('div', 'px-product-overview');
+            productGrid.prepend(overview);
+        }
+        if (gallery.parentElement !== overview) overview.appendChild(gallery);
+        if (info.parentElement !== overview) overview.appendChild(info);
+
+        // Keep features, services and the Explore Services link together in the right column.
         let panel = productGrid.querySelector('.px-left-panel');
         if (!panel) {
             panel = el('div', 'px-left-panel');
-            productGrid.appendChild(panel);
         }
+        if (panel.parentElement !== productGrid) productGrid.appendChild(panel);
+        else if (panel.previousElementSibling !== overview) productGrid.appendChild(panel);
 
         let leftLink = panel.querySelector('.px-side-link');
         if (!leftLink) {
@@ -3179,10 +3247,7 @@ Size : 12inc x 14inc
         // Keep the purchase action prominent, then show the description and video.
         const actions = info.querySelector('.action-buttons');
         const video = info.querySelector('.product-video-wrapper');
-        if (actions && box.parentElement === panel) {
-            actions.style.order = '6';
-        }
-        if (video) info.appendChild(video);
+        if (video && video.parentElement !== info) info.appendChild(video);
         return true;
     }
 
