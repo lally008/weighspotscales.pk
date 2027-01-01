@@ -1622,7 +1622,39 @@
                 }
             }
         }
-    </style>
+    .pc{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #e3e7ee;border-radius:14px;overflow:hidden;transition:box-shadow .25s,transform .25s}
+.pc:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(4,76,161,.14)}
+.pc-media{position:relative;display:block;aspect-ratio:4/3;border-bottom:3px solid #044ca1}
+.pc-media img{width:100%;height:100%;object-fit:contain;padding:12px}
+.pc-media .pc-logo{position:absolute;right:8px;bottom:6px;width:64px;height:28px;padding:0}
+.pc-badge{position:absolute;top:10px;left:10px;background:#033378;color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:4px;text-transform:uppercase}
+.pc-body{display:flex;flex-direction:column;flex:1;gap:8px;padding:14px}
+.pc-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:11px;font-weight:600}
+.pc-cat{color:#044ca1;text-transform:uppercase;letter-spacing:.4px}
+.pc-stock{color:#15803d}
+.pc-stock::before{content:'';display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:currentColor}
+.pc-stock.out{color:#b91c1c}
+.pc-title{font-size:15px;font-weight:700;line-height:1.35}
+.pc-title a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-specs{display:flex;flex-wrap:wrap;background:#f3f6fb;border-radius:8px}
+.pc-specs div{flex:1 1 90px;padding:6px 10px;min-width:0}
+.pc-specs dt{font-size:10px;color:#666;text-transform:uppercase}
+.pc-specs dd{font-size:13px;font-weight:700;color:#033378;overflow-wrap:anywhere}
+.pc-features{list-style:none;font-size:12px;color:#555}
+.pc-features li{position:relative;padding-left:14px;margin-bottom:3px}
+.pc-features li::before{content:'';position:absolute;left:0;top:.75em;width:7px;height:2px;background:#e67e22}
+.pc-features strong{color:#1a1a1a}
+.pc-summary{font-size:12px;color:#666;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-price{margin-top:auto;padding-top:8px;border-top:1px dashed #d8dde6}
+.pc-price strong{font-size:18px;color:#044ca1}
+.pc-price s{font-size:12px;color:#888;margin-left:4px}
+.pc-request{font-size:14px;font-weight:700;color:#1a1a1a}
+.pc-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pc-actions a{flex:1 1 100px;text-align:center;padding:9px 8px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap}
+.pc-view{border:1.5px solid #044ca1;color:#044ca1}
+.pc-wa{background:#25D366;color:#fff;border:1.5px solid #25D366}
+@media(max-width:768px){.pc-body{padding:10px;gap:6px}.pc-title{font-size:13px}.pc-features,.pc-summary{display:none}.pc-price strong{font-size:15px}.pc-specs div{flex-basis:100%}.pc-media .pc-logo{width:44px;height:20px}}
+</style>
 </head>
 
 <body>
@@ -1903,6 +1935,77 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script>
+// New product listing card. Load before the main <script> in products.html
+(function () {
+    const WA_NUMBER = '923214070098';
+    const esc = v => String(v ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+
+    // "Display: Dual LED" -> bold "Display:"
+    function feature(text) {
+        const i = text.indexOf(':');
+        return i > 0
+            ? `<li><strong>${esc(text.slice(0, i + 1))}</strong> ${esc(text.slice(i + 1).trim())}</li>`
+            : `<li>${esc(text)}</li>`;
+    }
+
+    window.renderProductCard = function (p) {
+        const path = p.slug ? `/products/${encodeURIComponent(p.slug)}.html`
+                            : `/product-detail.html?id=${encodeURIComponent(p.id)}`;
+        const img = (Array.isArray(p.images) && p.images[0]) || p.image || '/images/placeholder.png';
+        const ask = p.stock_status === 'ask-price';
+        const out = p.stock_status === 'out-of-stock';
+
+        const specs = [['Capacity', p.capacity], ['Model', p.model_number]]
+            .filter(s => s[1])
+            .map(s => `<div><dt>${s[0]}</dt><dd>${esc(s[1])}</dd></div>`).join('');
+
+        const features = (p.features || []).filter(Boolean).slice(0, 3).map(feature).join('');
+        const summary = String(p.description || '').replace(/[*_~#]/g, '').trim();
+
+        const price = ask
+            ? '<span class="pc-request">Price on request</span>'
+            : `<strong>PKR ${Number(p.price || 0).toLocaleString()}</strong>` +
+              (p.original_price ? ` <s>PKR ${Number(p.original_price).toLocaleString()}</s>` : '');
+
+        const message = (ask
+            ? `Hi Weighspot, I'd like the price of "${p.name}".`
+            : `Hi Weighspot, I'm interested in "${p.name}" (PKR ${Number(p.price || 0).toLocaleString()}).`)
+            + `\n\nProduct link: ${location.origin}${path}`;
+
+        return `
+        <article class="pc">
+            <a class="pc-media" href="${path}">
+                <img src="${esc(img)}" alt="${esc(p.name)}${p.capacity ? ' - ' + esc(p.capacity) : ''}"
+                     loading="lazy" onerror="this.onerror=null;this.src='/images/placeholder.png'">
+                <img class="pc-logo" src="/images/logo.png" alt="" aria-hidden="true">
+                ${p.badge ? `<span class="pc-badge">${esc(p.badge)}</span>` : ''}
+            </a>
+            <div class="pc-body">
+                <div class="pc-top">
+                    <span class="pc-cat">${esc(p.category || '')}</span>
+                    <span class="pc-stock${out ? ' out' : ''}">${out ? 'Out of Stock' : 'In Stock'}</span>
+                </div>
+                <h3 class="pc-title"><a href="${path}">${esc(p.name)}</a></h3>
+                ${specs ? `<dl class="pc-specs">${specs}</dl>` : ''}
+                ${features ? `<ul class="pc-features">${features}</ul>`
+                           : summary ? `<p class="pc-summary">${esc(summary)}</p>` : ''}
+                <div class="pc-price">${price}</div>
+                <div class="pc-actions">
+                    <a class="pc-view" href="${path}">View Details</a>
+                    <a class="pc-wa" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}"
+                       target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i> ${ask ? 'Ask Price' : 'Order'}
+                    </a>
+                </div>
+            </div>
+        </article>`;
+    };
+})();
+    </script>
+
+    <script>
         const supabaseClient = window.supabase.createClient(
             'https://dfmhtzngblbpcrinbtvm.supabase.co',
             'sb_publishable_89Q4Lue48wfo8JBYRR8JYQ_3fN8UyJl'
@@ -2151,52 +2254,7 @@
                     iconHtml = `<img class="category-heading-icon" src="${catImage}" alt="${escapeHtml(group.name)}" onerror="this.style.display='none'">`;
                 }
 
-                const cardsHtml = group.products.map((p, i) => {
-                    let badgeHtml = '';
-                    if (p.badge && p.badge.trim() !== '') {
-                        badgeHtml = `<span class="badge" style="background:#8e44ad; color:white;">${escapeHtml(p.badge)}</span>`;
-                    }
-
-                    let priceHtml = '';
-                    if (p.stock_status === 'ask-price') {
-                        priceHtml = `<span class="ask-price-text">💰 Ask for Price</span>`;
-                    } else {
-                        const originalPriceHtml = p.original_price ?
-                            `<span class="original">PKR ${p.original_price.toLocaleString()}</span>` : '';
-                        const discountHtml = p.discount ?
-                            `<span class="discount">-${p.discount}%</span>` : '';
-                        priceHtml = `
-                            ${originalPriceHtml}
-                            <span class="current">PKR ${(p.price || 0).toLocaleString()}</span>
-                            ${discountHtml}
-                        `;
-                    }
-
-                    let mainImage = p.image || 'images/placeholder.png';
-                    if (Array.isArray(p.images) && p.images.length > 0 && p.images[0]) {
-                        mainImage = p.images[0];
-                    }
-
-                    const relatedLink = p.slug ? `/products/${p.slug}.html` : `/product-detail.html?id=${p.id}`;
-
-                    return `
-                        <div class="product-card" style="animation-delay:${(groupIndex * 0.1) + (i * 0.05)}s;" onclick="window.location.href='${relatedLink}'">
-                            <div class="product-image">
-                                <img src="${mainImage}" alt="${escapeHtml(p.name)}" onerror="this.src='images/placeholder.png'">
-                                <img class="card-brand-logo" src="/images/logo.png" alt="Weighspot" aria-hidden="true">
-                                ${badgeHtml}
-                            </div>
-                            <div class="product-info">
-                                <div class="product-category">${escapeHtml(p.category || 'Uncategorized')}</div>
-                                <div class="product-name">${escapeHtml(p.name || 'Product')}</div>
-                                <div class="product-price">${priceHtml}</div>
-                                <button class="view-details" onclick="event.stopPropagation(); window.location.href='${relatedLink}'">
-                                    View Details <i class="fas fa-arrow-right"></i>
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+                const cardsHtml = group.products.map(renderProductCard).join('');
 
                 return `
                     <div class="category-group">
